@@ -87,7 +87,7 @@ export const ES_PROJECTS: Record<string, ProjectEs> = {
       { label: "Redes de seguridad", value: "Los administradores se pueden reemplazar por aprobación. El dueño tiene una recuperación de emergencia de 7 días que cualquier administrador puede cancelar." },
       { label: "Stack", value: "Next.js, Supabase y billeteras Pollar. Inglés y español." },
     ],
-    links: ["Abrir samehere", "GitHub", "Presentación"],
+    links: ["Abrir samehere", "GitHub"],
   },
   waytern: {
     tagline: "Patrocina personas, viajes y proyectos reales.",

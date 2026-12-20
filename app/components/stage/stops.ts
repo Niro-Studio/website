@@ -78,10 +78,6 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "Open samehere", href: "https://samehereapp.vercel.app" },
       { label: "GitHub", href: "https://github.com/Niro-Studio/samehere" },
-      {
-        label: "Pitch deck",
-        href: "https://docs.google.com/presentation/d/1aiW8xaRMGRYxZ3SeL_IVqx315JBJJlEEZ3ANbCjZe2U/edit?usp=sharing",
-      },
     ],
   },
   {
