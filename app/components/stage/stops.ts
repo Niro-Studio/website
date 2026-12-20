@@ -145,7 +145,7 @@ export const PANELS: Panel[] = [
     eyebrow: "01 · Path",
     title: { pre: "Niro means ", em: "path", post: "." },
     body: [
-      "Niro Studio is an independent studio crafting centralized and decentralized products from Costa Rica, for the world.",
+      "An independent product studio in Costa Rica building web software, onchain products, and advisory for founding teams.",
     ],
   },
   {
@@ -159,18 +159,9 @@ export const PANELS: Panel[] = [
     title: { pre: "What we ", em: "do", post: "." },
     body: [],
     items: [
-      {
-        title: "Centralized systems",
-        text: "Web platforms, APIs and cloud infrastructure built to run for years.",
-      },
-      {
-        title: "Decentralized systems",
-        text: "Protocols, smart contracts and onchain products where custody and rules belong to the people using them.",
-      },
-      {
-        title: "Advisory",
-        text: "Architecture reviews, product direction and technical strategy for founding teams.",
-      },
+      { title: "Products", text: "Web apps, interfaces, and backend systems built from zero to launch." },
+      { title: "Onchain", text: "Smart contracts, wallets, and Stellar-native tools people actually use." },
+      { title: "Advisory", text: "Product direction, design systems, and technical strategy for founding teams." },
     ],
   },
 ];

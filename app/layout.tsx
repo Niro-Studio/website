@@ -18,9 +18,9 @@ const instrument = Instrument_Serif({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nirostudio.dev";
-const TITLE = "Niro Studio — Centralized & Decentralized Systems";
+const TITLE = "Niro Studio";
 const DESCRIPTION =
-  "Niro Studio designs and builds centralized and decentralized systems, and advises the teams behind them.";
+  "An independent product studio in Costa Rica building web software, onchain products, and advisory for founding teams.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
