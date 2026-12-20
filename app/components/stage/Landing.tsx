@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EMAIL, PROJECTS, type TeamMember } from "./stops";
 
 const LINK =
@@ -88,28 +88,72 @@ function SayHello() {
   );
 }
 
+function CostaRicaTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Costa_Rica", hour: "numeric", minute: "2-digit", hour12: true });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = setInterval(tick, 15000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+      </span>
+      <span className="tabular-nums">{time || "\u00a0"}</span>
+      <span className="text-bone/45">UTC-6</span>
+    </span>
+  );
+}
+
 const FOOT_LINK = "text-[14px] text-bone/70 transition-colors duration-500 hover:text-bone";
 
 function Footer() {
   const work = PROJECTS.map((p) => ({ name: p.name, href: p.links[0].href }));
   return (
     <footer className="mx-auto w-full max-w-5xl px-[var(--pad)]">
-      <div className="flex flex-col gap-6 border-t border-[#EAE6DF]/10 py-9 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-4">
-          <Image src="/niro-wordmark-bone.svg" alt="niro" width={374} height={156} className="h-6 w-auto" />
-          <span className="text-[14px] text-bone/60">Costa Rica</span>
+      <div className="border-t border-[#EAE6DF]/10 pt-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div className="flex flex-col gap-2.5 text-[14px] text-bone/70">
+            <p className="m-0 text-bone/85">Costa Rica · Coast · Mountain · City</p>
+            <p className="m-0">
+              <CostaRicaTime />
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 md:items-end">
+            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {work.map((w) => (
+                <a key={w.name} href={w.href} target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>
+                  {w.name} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+              <a href="https://github.com/Niro-Studio" target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className={`${FOOT_LINK} cursor-pointer border-0 bg-transparent p-0`}
+              >
+                Back to top ↑
+              </button>
+            </nav>
+            <p className="m-0 text-[13px] text-bone/50">© 2026 Niro Studio</p>
+          </div>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-bone/50">
-          {work.map((w) => (
-            <span key={w.name} className="contents">
-              <a href={w.href} target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>{w.name}</a>
-              <span aria-hidden="true">·</span>
-            </span>
-          ))}
-          <a href="https://github.com/Niro-Studio" target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>GitHub</a>
-          <span aria-hidden="true">·</span>
-          <span>© 2026 Niro Studio</span>
-        </nav>
+
+        <div className="group mt-[clamp(48px,9vh,96px)] pb-[clamp(24px,5vh,56px)]">
+          <Image
+            src="/niro-wordmark-bone.svg"
+            alt="niro"
+            width={374}
+            height={156}
+            className="block h-auto w-full select-none opacity-[0.14] transition-opacity duration-700 group-hover:opacity-[0.3]"
+          />
+        </div>
       </div>
     </footer>
   );
