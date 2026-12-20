@@ -19,7 +19,7 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 export default function Stage() {
   const reduce = useReducedMotion();
   const ambient = useAmbient();
-  const { chime } = ambient;
+  const { chime, follow } = ambient;
   const stageRef = useRef<HTMLDivElement>(null);
   const uiRef = useRef<HTMLDivElement>(null);
   const camRef = useRef(0);
@@ -66,6 +66,7 @@ export default function Stage() {
         camRef.current += diff * (1 - Math.exp(-dt * 3.4));
         raf = requestAnimationFrame(tick);
       }
+      follow(camRef.current);
       mixPalette(camRef.current, pal);
       const bg = cssBg(pal[0]);
       el?.style.setProperty("--bg", bg);
@@ -79,7 +80,7 @@ export default function Stage() {
     };
     kickRef.current();
     return () => cancelAnimationFrame(raf);
-  }, [reduce]);
+  }, [reduce, follow]);
 
   const toLanding = useCallback(
     (smooth = true) => {
@@ -97,6 +98,7 @@ export default function Stage() {
       const y = window.scrollY;
       const p = clamp(y / window.innerHeight, 0, 1);
       document.documentElement.style.setProperty("--land", String(clamp(y / (window.innerHeight * 0.25), 0, 1)));
+      follow(camRef.current, p);
       const ui = uiRef.current;
       if (ui) {
         ui.style.opacity = String(1 - clamp(p * 2.5, 0, 1));
@@ -115,7 +117,7 @@ export default function Stage() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [follow]);
 
   /* Input: wheel (with inertia lock), swipe and keyboard. */
   useEffect(() => {
