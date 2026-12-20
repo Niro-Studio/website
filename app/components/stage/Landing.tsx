@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import HelloArt from "./HelloArt";
 import { EMAIL, PROJECTS, type TeamMember } from "./stops";
 
 const LINK =
@@ -47,7 +48,7 @@ function Member({ m }: { m: TeamMember }) {
   );
 }
 
-function SayHello() {
+function SayHello({ team }: { team: TeamMember[] }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copy = async () => {
@@ -61,27 +62,53 @@ function SayHello() {
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <section aria-labelledby="hello-title" className="mx-auto w-full max-w-5xl px-[var(--pad)]">
-      <div className="border-t border-[#EAE6DF]/10 py-[clamp(72px,14vh,150px)]">
-        <p id="hello-title" className="m-0 text-[12px] font-normal uppercase tracking-[0.18em] text-bone/60">Say hello</p>
-        <p className="m-0 mt-5 text-[clamp(20px,2.2vw,28px)] font-light leading-[1.3] tracking-[-0.01em] text-bone/85">
-          Have something in mind? <em>Write to us directly.</em>
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a
-            href={`mailto:${EMAIL}`}
-            className="break-all text-3xl font-light leading-[1.1] tracking-[-0.02em] text-bone underline decoration-[#EAE6DF]/25 decoration-1 underline-offset-[10px] transition-colors duration-500 hover:decoration-accent md:text-5xl"
-          >
-            {EMAIL} <span aria-hidden="true">↗</span>
-          </a>
-          <button
-            type="button"
-            onClick={copy}
-            aria-label={`Copy email address ${EMAIL}`}
-            className="cursor-pointer rounded-full border border-[#EAE6DF]/20 bg-transparent px-3.5 py-1 text-[13px] text-bone/75 transition-colors duration-500 hover:border-[#EAE6DF]/50 hover:text-bone"
-          >
-            <span role="status" aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-          </button>
+    <section aria-labelledby="hello-title" className="mx-auto w-full max-w-5xl px-[var(--pad)] pb-[clamp(72px,12vh,140px)]">
+      <div className="relative overflow-hidden rounded-3xl border border-[#EAE6DF]/12 bg-[#111113]">
+        <HelloArt />
+        <div className="relative z-10 flex flex-col items-start p-8 md:p-14 md:pr-[38%]">
+          <p className="m-0 inline-flex items-center gap-2.5 rounded-full border border-[#EAE6DF]/15 px-3.5 py-1.5 text-[13px] text-[#EAE6DF]/80">
+            <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
+            Open to select projects
+          </p>
+          <h2 id="hello-title" className="m-0 mt-7 text-[clamp(34px,5vw,64px)] font-light leading-[1.04] tracking-[-0.03em] text-bone">
+            Let’s build something <em className="text-[1.06em]">worth keeping.</em>
+          </h2>
+          <p className="m-0 mt-5 max-w-[40ch] text-[16px] leading-[1.6] text-[#9A968E]">
+            Write directly to the three of us. No account managers, no forms.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="rounded-full bg-[#EAE6DF] px-6 py-3.5 text-[15px] font-medium text-[#0B0B0C] transition-colors duration-500 hover:bg-white"
+            >
+              {EMAIL} <span aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              onClick={copy}
+              aria-label={`Copy email address ${EMAIL}`}
+              className="cursor-pointer rounded-full border border-[#EAE6DF]/15 bg-transparent px-4 py-3.5 text-[14px] text-[#EAE6DF]/80 transition-colors duration-500 hover:border-[#EAE6DF]/40 hover:text-bone"
+            >
+              <span role="status" aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span>
+            </button>
+          </div>
+          <div className="mt-10 flex items-center gap-3">
+            <ul className="m-0 flex list-none -space-x-2 p-0" aria-hidden="true">
+              {team.map((m) => (
+                <li key={m.slug} className="relative h-7 w-7 overflow-hidden rounded-full ring-2 ring-[#111113]">
+                  {m.photo ? (
+                    <Image src={m.photo} alt="" fill sizes="28px" unoptimized className="object-cover [image-rendering:pixelated]" />
+                  ) : (
+                    <span className="grid h-full w-full place-items-center bg-[#1b1b1f] text-[10px] text-bone">{m.initials}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 text-[13.5px] text-[#9A968E]">Replies directly from Emilio, Sebas, or Tamara.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -185,7 +212,7 @@ export default function Landing({ team }: { team: TeamMember[] }) {
         </div>
       </section>
 
-      <SayHello />
+      <SayHello team={team} />
       <Footer />
     </div>
   );
