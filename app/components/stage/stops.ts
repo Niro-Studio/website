@@ -177,14 +177,17 @@ export type TeamMember = {
   links: { label: string; href: string }[];
   /** Landscape this founder represents. */
   place: string;
+  /** Hover pop-up line and its accent colour. */
+  quip: string;
+  tone: string;
   /** Set on the server when a photo exists in /public/team. */
   photo?: string | null;
 };
 
 export const TEAM: TeamMember[] = [
-  { slug: "emilio", name: "Emilio Alfaro", role: "Co-founder", place: "City", initials: "EA", brief: "Leads Growth at OfferHub. An IT Management student who ships Stellar products and organizes builder communities across Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/emilio-alfaro/" }, { label: "X", href: "https://x.com/eml0aa" }] },
-  { slug: "tamara", name: "Tamara Ortega", role: "Co-founder", place: "Coast", initials: "TO", brief: "Co-founder of BeEnergy, a Stellar solution that turns solar energy into verifiable certificates. Runs operations for builder programs and hackathons in Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/tamara-ortega-80a0a2372/" }, { label: "X", href: "https://x.com/tamaraortegav" }] },
-  { slug: "sebas", name: "Sebastián Ceciliano", role: "Co-founder", place: "Mountain", initials: "SC", brief: "A builder and community leader working across AI and Web3. Founder of ZEEK, a hub that connects Costa Rican builders with global opportunities.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/cbiux/" }, { label: "X", href: "https://x.com/Cbiux_04" }] },
+  { slug: "emilio", name: "Emilio Alfaro", role: "Co-founder", place: "City", quip: "Growth mode: on", tone: "#E8B96F", initials: "EA", brief: "Leads Growth at OfferHub. An IT Management student who ships Stellar products and organizes builder communities across Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/emilio-alfaro/" }, { label: "X", href: "https://x.com/eml0aa" }] },
+  { slug: "tamara", name: "Tamara Ortega", role: "Co-founder", place: "Coast", quip: "Pura vida!", tone: "#E4D2B4", initials: "TO", brief: "Co-founder of BeEnergy, a Stellar solution that turns solar energy into verifiable certificates. Runs operations for builder programs and hackathons in Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/tamara-ortega-80a0a2372/" }, { label: "X", href: "https://x.com/tamaraortegav" }] },
+  { slug: "sebas", name: "Sebastián Ceciliano", role: "Co-founder", place: "Mountain", quip: "Let’s ship it", tone: "#9FC0AA", initials: "SC", brief: "A builder and community leader working across AI and Web3. Founder of ZEEK, a hub that connects Costa Rican builders with global opportunities.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/cbiux/" }, { label: "X", href: "https://x.com/Cbiux_04" }] },
 ];
 
 export const EMAIL = "hello@nirostudio.dev";

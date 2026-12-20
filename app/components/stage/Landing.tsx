@@ -13,21 +13,29 @@ function Member({ m }: { m: TeamMember }) {
   const contacts = [...m.links, { label: "Email", href: `mailto:${EMAIL}?subject=${encodeURIComponent(`For ${first}`)}` }];
   return (
     <article className="group flex flex-col items-start">
-      <div className="relative h-[120px] w-[120px] overflow-hidden rounded-xl border border-[#EAE6DF]/[0.12] bg-[#0B0B0C] transition-colors duration-500 group-hover:border-[#EAE6DF]/40">
-        {m.photo ? (
-          <Image
-            src={m.photo}
-            alt={`Pixel portrait of ${m.name}`}
-            fill
-            sizes="120px"
-            unoptimized
-            className="object-cover [image-rendering:pixelated]"
-          />
-        ) : (
-          <span aria-hidden="true" className="grid h-full w-full place-items-center text-[26px] text-bone">{m.initials}</span>
-        )}
+      <div className="relative mt-9" style={{ ["--tone" as string]: m.tone }}>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-9 left-[88px] z-10 origin-bottom-left scale-0 whitespace-nowrap rounded-lg border-2 border-[var(--tone)] bg-[#0B0B0C] px-2.5 py-1 text-[12px] font-normal text-[var(--tone)] opacity-0 transition-[transform,opacity] duration-300 [transition-timing-function:steps(4,end)] group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100"
+        >
+          {m.quip}
+        </span>
+        <div className="relative h-[120px] w-[120px] overflow-hidden rounded-xl border border-[#EAE6DF]/[0.12] bg-[#0B0B0C] transition-[transform,box-shadow,border-color] duration-300 [transition-timing-function:steps(5,end)] group-hover:-translate-x-1 group-hover:-translate-y-1.5 group-hover:-rotate-3 group-hover:border-[var(--tone)] group-hover:[box-shadow:6px_7px_0_var(--tone)] motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+          {m.photo ? (
+            <Image
+              src={m.photo}
+              alt={`Pixel portrait of ${m.name}`}
+              fill
+              sizes="120px"
+              unoptimized
+              className="object-cover transition-transform duration-300 [image-rendering:pixelated] [transition-timing-function:steps(5,end)] group-hover:scale-110 motion-reduce:group-hover:scale-100"
+            />
+          ) : (
+            <span aria-hidden="true" className="grid h-full w-full place-items-center text-[26px] text-bone">{m.initials}</span>
+          )}
+        </div>
       </div>
-      <h3 className="m-0 mt-7 text-[24px] font-light leading-tight tracking-[-0.01em] text-bone">{m.name}</h3>
+      <h3 className="m-0 mt-8 text-[24px] font-light leading-tight tracking-[-0.01em] text-bone">{m.name}</h3>
       <p className="m-0 mt-1.5 text-[14px] text-bone/60">{m.role}</p>
       <p className="m-0 mt-5 max-w-[34ch] text-[16px] leading-[1.65] text-bone/80">{m.brief}</p>
       <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
