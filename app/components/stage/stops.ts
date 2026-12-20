@@ -1,98 +1,64 @@
 export type Stop = {
   id: string;
   label: string;
-  /** Short descriptor shown at the right of the index. */
-  type?: string;
+  /** Chapter number shown in the index. */
+  num: string;
   /** Ambient backdrop tint for this stop. */
   tint: string;
 };
 
 export const STOPS: Stop[] = [
-  { id: "niro", label: "Niro Studio", tint: "#0B0B0C" },
-  { id: "samehere", label: "samehere", type: "Decentralized", tint: "#11221C" },
-  { id: "waytern", label: "Waytern", type: "Decentralized", tint: "#1D1512" },
-  { id: "centralized", label: "Centralized Systems", type: "Engineering", tint: "#12161A" },
-  { id: "decentralized", label: "Decentralized Systems", type: "Protocols", tint: "#11171B" },
-  { id: "advisory", label: "Advisory", type: "Strategy", tint: "#13161A" },
-  { id: "about", label: "About", tint: "#0B0B0C" },
-  { id: "hello", label: "Say hello", tint: "#0B0B0C" },
+  { id: "path", label: "Path", num: "01", tint: "#10171A" },
+  { id: "work", label: "Work", num: "02", tint: "#101612" },
+  { id: "advisory", label: "Advisory", num: "03", tint: "#111114" },
+  { id: "hello", label: "Say hello", num: "04", tint: "#0B0B0C" },
 ];
 
 export const LAST = STOPS.length - 1;
 
-export const INDEX_GROUPS: { title?: string; items: number[] }[] = [
-  { items: [0] },
-  { title: "Products", items: [1, 2] },
-  { title: "Practice", items: [3, 4, 5] },
-  { title: "Niro", items: [6, 7] },
-];
+export type WorkLink = { name: string; desc: string; href: string; host: string };
 
 export type Panel = {
   eyebrow: string;
   title: { pre: string; em?: string; post?: string };
   body: string[];
-  tag?: string;
-  pill?: string;
-  link?: { href: string; label: string };
+  work?: WorkLink[];
 };
 
-/** Narrative panel for stops 0 to 6. The final stop uses the hello scene instead. */
+/** Narrative panel for stops 0 to 2. The final stop uses the hello scene instead. */
 export const PANELS: Panel[] = [
   {
-    eyebrow: "01 · Studio",
-    title: { pre: "Quiet, ", em: "enduring", post: " software." },
+    eyebrow: "01 · Path",
+    title: { pre: "Niro means ", em: "path", post: "." },
     body: [
-      "Niro Studio designs, builds, and advises on centralized and decentralized systems.",
-    ],
-    pill: "Building samehere · Waytern",
-  },
-  {
-    eyebrow: "02 · Products",
-    title: { pre: "samehere" },
-    tag: "Decentralized",
-    body: ["Transparent multisig treasury for communities on Stellar."],
-    link: { href: "https://samehereapp.vercel.app", label: "samehereapp.vercel.app" },
-  },
-  {
-    eyebrow: "03 · Products",
-    title: { pre: "Waytern" },
-    tag: "Decentralized",
-    body: ["Campaign sponsorship marketplace built on Stellar."],
-  },
-  {
-    eyebrow: "04 · Practice",
-    title: { pre: "Centralized Systems" },
-    tag: "Engineering",
-    body: [
-      "Web platforms, APIs and cloud infrastructure for products meant to run for years.",
-      "Clear data models, calm architecture, and code your team can take over.",
+      "Niro Studio is an independent studio crafting centralized and decentralized products from Costa Rica, for the world.",
     ],
   },
   {
-    eyebrow: "05 · Practice",
-    title: { pre: "Decentralized Systems" },
-    tag: "Protocols",
-    body: [
-      "Protocols, smart contracts and onchain products where custody and rules belong to the people using them.",
-      "Careful design for wallets, signing and the parts of crypto nobody should have to think about.",
+    eyebrow: "02 · Selected work",
+    title: { pre: "Two products, ", em: "built quietly", post: "." },
+    body: [],
+    work: [
+      {
+        name: "samehere",
+        desc: "Transparent multisig treasury for communities on Stellar.",
+        href: "https://samehereapp.vercel.app",
+        host: "samehereapp.vercel.app",
+      },
+      {
+        name: "Waytern",
+        desc: "Campaign sponsorship marketplace on Stellar with milestone escrows.",
+        href: "https://waytern-preview.vercel.app/",
+        host: "waytern-preview.vercel.app",
+      },
     ],
   },
   {
-    eyebrow: "06 · Practice",
-    title: { pre: "Advisory" },
-    tag: "Strategy",
+    eyebrow: "03 · Advisory & systems",
+    title: { pre: "Product, architecture, ", em: "systems", post: "." },
     body: [
-      "Architecture reviews, product direction and technical strategy for founding teams.",
-      "Senior judgement on what to build, in what order, and on which foundations.",
-    ],
-  },
-  {
-    eyebrow: "07 · Niro",
-    title: { pre: "Niro is Chorotega for ", em: "path", post: "." },
-    body: [
-      "We believe in calm craft: fewer moving parts, clearer decisions, quieter interfaces.",
-      "We work fluently across centralized and decentralized systems, and choose each by what the product needs.",
-      "We build software meant to last, and stay close to the teams who run it.",
+      "Niro partners with founders on product design, architecture, and Web2 and Web3 builds.",
+      "From first sketch to production, we stay close to the work and keep the stack as simple as the product allows.",
     ],
   },
 ];
@@ -102,6 +68,8 @@ export type TeamMember = {
   name: string;
   role: string;
   initials: string;
+  /** Landscape this founder represents. */
+  place: string;
   /** Optional profile link. */
   href?: string;
   /** Set on the server when a photo exists in /public/team. */
@@ -109,9 +77,9 @@ export type TeamMember = {
 };
 
 export const TEAM: TeamMember[] = [
-  { slug: "emilio-alfaro", name: "Emilio Alfaro", role: "Co-founder · Product & Design", initials: "EA" },
-  { slug: "sebastian-ceciliano", name: "Sebastián Ceciliano", role: "Co-founder", initials: "SC" },
-  { slug: "tamara-ortega", name: "Tamara Ortega", role: "Co-founder", initials: "TO" },
+  { slug: "emilio-alfaro", name: "Emilio Alfaro", role: "Co-founder · Product & Design", place: "City", initials: "EA" },
+  { slug: "sebastian-ceciliano", name: "Sebastián Ceciliano", role: "Co-founder", place: "Mountain", initials: "SC" },
+  { slug: "tamara-ortega", name: "Tamara Ortega", role: "Co-founder", place: "Coast", initials: "TO" },
 ];
 
 export const EMAIL = "hello@nirostudio.dev";

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { INDEX_GROUPS, LAST, STOPS } from "./stops";
+import { LAST, STOPS } from "./stops";
 
 const GLASS = "backdrop-blur-md bg-[#0B0B0C]/65 border border-[#EAE6DF]/15";
 
@@ -66,52 +66,40 @@ export function TopBar({
   );
 }
 
-/** Left index (desktop). */
+/** Left chapter index (desktop). */
 export function IndexNav({ index, onGo }: { index: number; onGo: (i: number) => void }) {
   return (
     <nav
-      aria-label="Scenes"
-      className="absolute left-[var(--pad)] top-1/2 z-20 hidden w-[232px] -translate-y-1/2 lg:block"
+      aria-label="Chapters"
+      className="absolute left-[var(--pad)] top-1/2 z-20 hidden w-[200px] -translate-y-1/2 lg:block"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-x-10 -inset-y-12 -z-10 [background:radial-gradient(closest-side,rgba(11,11,12,.6),transparent)]"
       />
-      <ul className="m-0 flex list-none flex-col gap-5 p-0">
-        {INDEX_GROUPS.map((g, gi) => (
-          <li key={gi}>
-            {g.title && (
-              <p className="m-0 mb-2 text-[11px] font-normal uppercase tracking-[0.16em] text-muted/70">
-                {g.title}
-              </p>
-            )}
-            <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
-              {g.items.map((i) => {
-                const s = STOPS[i];
-                const active = i === index;
-                return (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => onGo(i)}
-                      aria-current={active ? "step" : undefined}
-                      className={`group flex w-full items-baseline justify-between gap-3 border-0 bg-transparent py-1 text-left text-[15px] transition-colors duration-500 ${active ? "text-bone" : "text-muted hover:text-bone"}`}
-                    >
-                      <span className="flex items-baseline gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className={`inline-block h-[5px] w-[5px] translate-y-[-2px] rounded-full bg-bone transition-all duration-700 ${active ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
-                        />
-                        <span className={active ? "" : "-ml-[15px] transition-[margin] duration-700 group-hover:ml-0"}>{s.label}</span>
-                      </span>
-                      {s.type && <span className="text-[12px] text-muted/70">{s.type}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </li>
-        ))}
+      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+        {STOPS.map((s, i) => {
+          const active = i === index;
+          return (
+            <li key={s.id}>
+              <button
+                type="button"
+                onClick={() => onGo(i)}
+                aria-current={active ? "step" : undefined}
+                className={`group flex w-full items-baseline gap-3 border-0 bg-transparent py-1.5 text-left text-[15px] transition-colors duration-500 ${active ? "text-bone" : "text-muted hover:text-bone"}`}
+              >
+                <span className="w-[22px] text-[11px] tracking-[0.12em] tabular-nums text-muted/70">{s.num}</span>
+                <span className="relative">
+                  {s.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-0.5 left-0 h-px bg-bone transition-[width] duration-700 ease-slow ${active ? "w-full" : "w-0 group-hover:w-1/3"}`}
+                  />
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
@@ -149,7 +137,7 @@ export function Hint({ visible }: { visible: boolean }) {
       className={`pointer-events-none absolute inset-x-0 bottom-9 z-10 m-0 flex items-center justify-center gap-2 text-[12px] tracking-[0.08em] text-muted transition-opacity duration-1000 lg:bottom-7 ${visible ? "opacity-100" : "opacity-0"}`}
     >
       <span className="hint-arrow inline-block animate-[hint-bob_2.4s_ease-in-out_infinite]" aria-hidden="true">↓</span>
-      <span className="hidden lg:inline">Scroll, or use ↑ ↓</span>
+      <span className="hidden lg:inline">Scroll or use ↑ ↓</span>
       <span className="lg:hidden">Swipe up</span>
     </p>
   );

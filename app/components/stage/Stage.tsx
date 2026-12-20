@@ -1,18 +1,15 @@
 "use client";
 
-import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAmbient } from "./audio";
 import DotField from "./DotField";
 import HelloScene from "./HelloScene";
 import { Hint, IndexNav, MobileSwitcher, TopBar } from "./Hud";
 import Panels from "./Panels";
-import Seam from "./Seam";
 import { LAST, STOPS, type TeamMember } from "./stops";
 import { useReducedMotion } from "./useReducedMotion";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
-const smooth = (x: number) => x * x * (3 - 2 * x);
 
 /**
  * A single 100vh stage. Wheel, swipe, arrow keys and the index move the camera between
@@ -22,7 +19,6 @@ export default function Stage({ team }: { team: TeamMember[] }) {
   const reduce = useReducedMotion();
   const ambient = useAmbient();
   const { chime } = ambient;
-  const stageRef = useRef<HTMLDivElement>(null);
   const camRef = useRef(0);
   const indexRef = useRef(0);
   const kickRef = useRef<() => void>(() => {});
@@ -45,7 +41,6 @@ export default function Stage({ team }: { team: TeamMember[] }) {
 
   /* Camera: ease the float position toward the current stop. */
   useEffect(() => {
-    const el = stageRef.current;
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
@@ -60,7 +55,6 @@ export default function Stage({ team }: { team: TeamMember[] }) {
         camRef.current += diff * (1 - Math.exp(-dt * 3.4));
         raf = requestAnimationFrame(tick);
       }
-      el?.style.setProperty("--hello", smooth(clamp(camRef.current - 6, 0, 1)).toFixed(4));
     };
     kickRef.current = () => {
       if (!raf) {
@@ -149,9 +143,8 @@ export default function Stage({ team }: { team: TeamMember[] }) {
 
   return (
     <div
-      ref={stageRef}
       className="fixed inset-0 touch-none overflow-hidden bg-ink"
-      style={{ "--hello": 0 } as CSSProperties}
+     
     >
       <div
         aria-hidden="true"
@@ -168,24 +161,10 @@ export default function Stage({ team }: { team: TeamMember[] }) {
         className="pointer-events-none absolute inset-y-0 left-0 hidden w-[34%] lg:block [background:linear-gradient(to_right,rgba(11,11,12,.55),transparent)]"
       />
 
-      {/* Final landscape rising from the bottom edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[64svh] will-change-transform"
-        style={{ transform: "translate3d(0, calc((1 - var(--hello)) * 102%), 0)" }}
-      >
-        <Image
-          src="/hero-aerial.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={85}
-          loading="eager"
-          className="object-cover object-[50%_40%] [filter:saturate(.82)_contrast(1.05)_brightness(.9)]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
-        <Seam />
-      </div>
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] lg:hidden [background:linear-gradient(to_top,rgba(11,11,12,.88),transparent)]"
+      />
 
       <div
         aria-hidden="true"

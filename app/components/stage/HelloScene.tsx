@@ -8,16 +8,19 @@ const GLASS = "backdrop-blur-md bg-[#0B0B0C]/65 border border-[#EAE6DF]/15 round
 
 const QA = [
   {
-    q: "What does Niro mean?",
-    a: "Niro means path or route in Chorotega, an indigenous language of Costa Rica. It is how we think about software: a clear way from where a team is to where it needs to be.",
+    q: "Build a product",
+    a: "Tell us what you are making and who it is for. We take on a small number of builds at a time, from first design to production. Send a few lines and we will reply with honest next steps.",
+    subject: "Build a product",
   },
   {
-    q: "What are you building?",
-    a: "Two products today. samehere is a transparent multisig treasury for communities on Stellar. Waytern is a campaign sponsorship marketplace built on Stellar.",
+    q: "Web3 / Stellar advisory",
+    a: "We advise teams on Stellar products: custody and multisig design, escrow flows, wallet experience and architecture. A focused review, or ongoing counsel.",
+    subject: "Web3 / Stellar advisory",
   },
   {
-    q: "Do you take advisory work?",
-    a: "Yes. We advise founding teams on architecture, product direction and technical strategy, from a focused review to ongoing counsel. Write to us with a few lines about where you are.",
+    q: "Just say hi",
+    a: "Hi. We read every message, and no pitch is needed.",
+    subject: "Hi from the web",
   },
 ];
 
@@ -63,7 +66,7 @@ function HelloCard() {
         </h2>
       </div>
       <p className="m-0 mt-4 text-[15px] leading-[1.6] text-muted">
-        Ask about Niro, or write to{" "}
+        Tell us what you are working on, or write to{" "}
         <button
           ref={emailRef}
           type="button"
@@ -95,6 +98,12 @@ function HelloCard() {
           <p key={last} className="m-0 pt-4 text-[14.5px] leading-[1.6] text-bone/90 [animation:fade-up_500ms_both]">
             {QA[last].a}
           </p>
+          <a
+            href={`mailto:${EMAIL}?subject=${encodeURIComponent(QA[last].subject)}`}
+            className="mt-3 inline-block border-b border-[#EAE6DF]/35 pb-0.5 text-[14px] text-bone transition-colors duration-500 hover:border-accent"
+          >
+            Write to {EMAIL} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -122,7 +131,7 @@ function TeamCard({ m, active, i }: { m: TeamMember; active: boolean; i: number 
           {m.name}
           {m.href && <span aria-hidden="true" className="ml-1 text-[0.85em] text-muted">↗</span>}
         </span>
-        <span className="mt-0.5 block text-[12.5px] leading-tight text-muted">{m.role}</span>
+        <span className="mt-0.5 block text-[12.5px] leading-tight text-muted">{m.role} · {m.place}</span>
       </span>
     </>
   );
