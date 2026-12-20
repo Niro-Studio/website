@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import ProjectArt from "./ProjectArt";
 import type { Project } from "./stops";
 
 /** Full write-up of a product: logo, explanation, how it works, facts and links. */
@@ -50,6 +51,10 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
+
+        <div className="relative h-[180px] flex-none border-b border-[#EAE6DF]/10 sm:h-[240px]">
+          <ProjectArt id={p.id} />
+        </div>
 
         <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-14 lg:p-14">
           <header className="flex flex-col items-start gap-5">
