@@ -35,11 +35,7 @@ function Card({ m, active, i }: { m: TeamMember; active: boolean; i: number }) {
           <p className="m-0 mt-1 text-[13px] leading-snug text-muted">{m.role}</p>
         </div>
       </div>
-      <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#EAE6DF]/20 px-3 py-0.5 text-[12px] text-muted">
-        <span aria-hidden="true" className="h-[5px] w-[5px] rounded-full bg-accent" />
-        {m.place}
-      </span>
-      <p className="m-0 mt-4 text-[15px] leading-[1.6] text-bone/90">{m.brief}</p>
+      <p className="m-0 mt-5 text-[15px] leading-[1.6] text-bone/90">{m.brief}</p>
       <ul className="m-0 mt-5 flex list-none flex-col border-t border-[#EAE6DF]/15 p-0">
         {contacts.map((c) => (
           <li key={c.label} className="border-b border-[#EAE6DF]/10 last:border-b-0">
