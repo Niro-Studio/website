@@ -1,7 +1,8 @@
-import { PANELS } from "./stops";
+import Image from "next/image";
+import { PANELS, PROJECTS } from "./stops";
 
 /** Bottom-right narrative panel. All panels are stacked; the active one fades in. */
-export default function Panels({ index }: { index: number }) {
+export default function Panels({ index, onOpen }: { index: number; onOpen: (id: string) => void }) {
   return (
     <div className="pointer-events-none absolute inset-x-5 bottom-[84px] z-10 lg:inset-x-auto lg:right-[var(--pad)] lg:bottom-[clamp(40px,8vh,84px)] lg:w-[min(430px,32vw)] lg:min-w-[340px]">
       <div
@@ -36,26 +37,37 @@ export default function Panels({ index }: { index: number }) {
                   ))}
                 </div>
               )}
-              {p.work && (
+              {p.projects && (
                 <ul className="m-0 mt-4 flex list-none flex-col gap-2.5 p-0">
-                  {p.work.map((w) => (
-                    <li key={w.name}>
-                      <a
-                        href={w.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group block rounded-2xl border border-[#EAE6DF]/15 bg-[color-mix(in_srgb,var(--bg)_62%,transparent)] px-4 py-3.5 backdrop-blur-md transition-colors duration-500 hover:border-[#EAE6DF]/40"
-                      >
-                        <span className="flex items-baseline justify-between gap-3">
-                          <span className="text-[19px] font-light tracking-[-0.01em] text-bone">{w.name}</span>
-                          <span aria-hidden="true" className="text-[0.95em] text-muted transition-[transform,color] duration-500 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-bone">↗</span>
-                        </span>
-                        <span className="mt-1 block text-[14px] leading-[1.5] text-muted">{w.desc}</span>
-                        <span className="mt-1.5 block text-[12px] tracking-[0.02em] text-muted/70">{w.host}</span>
-                        <span className="sr-only">(opens in a new tab)</span>
-                      </a>
-                    </li>
-                  ))}
+                  {p.projects.map((id) => {
+                    const pr = PROJECTS.find((x) => x.id === id)!;
+                    return (
+                      <li key={id}>
+                        <button
+                          type="button"
+                          onClick={() => onOpen(id)}
+                          aria-haspopup="dialog"
+                          className="group block w-full rounded-2xl border border-[#EAE6DF]/20 bg-[color-mix(in_srgb,var(--bg)_62%,transparent)] px-4 py-3.5 text-left backdrop-blur-md transition-colors duration-500 hover:border-[#EAE6DF]/50"
+                        >
+                          <span className="flex items-center justify-between gap-3">
+                            <span className="flex items-center gap-2.5">
+                              <Image src={pr.logo.src} alt="" width={pr.logo.w} height={pr.logo.h} className={pr.logo.withName ? "h-7 w-auto" : "h-6 w-auto"} />
+                              {!pr.logo.withName && <span className="text-[20px] font-light tracking-[-0.01em] text-bone">{pr.name}</span>}
+                              {pr.logo.withName && <span className="sr-only">{pr.name}</span>}
+                            </span>
+                            <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-0.5 group-hover:text-bone">Read more →</span>
+                          </span>
+                          <span className="mt-1.5 block text-[14px] leading-[1.5] text-muted">{pr.tagline}</span>
+                          {pr.badge && (
+                            <span className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#EAE6DF]/20 px-2.5 py-0.5 text-[11.5px] text-bone">
+                              <span aria-hidden="true" className="h-[5px] w-[5px] rounded-full bg-accent" />
+                              Funded by SDF
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </article>

@@ -123,27 +123,32 @@ function Avatar({ m }: { m: TeamMember }) {
 }
 
 function TeamCard({ m, active, i }: { m: TeamMember; active: boolean; i: number }) {
-  const body = (
-    <>
+  return (
+    <div
+      className={`${GLASS} flex items-center gap-3 px-3.5 py-3 transition-[opacity,transform,border-color] duration-700 ease-slow ${active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+      style={{ transitionDelay: active ? `${450 + i * 110}ms` : "0ms" }}
+    >
       <Avatar m={m} />
       <span className="min-w-0">
-        <span className="block truncate text-[15px] font-normal leading-tight text-bone">
-          {m.name}
-          {m.href && <span aria-hidden="true" className="ml-1 text-[0.85em] text-muted">↗</span>}
+        <span className="block truncate text-[15px] font-normal leading-tight text-bone">{m.name}</span>
+        <span className="mt-0.5 block text-[12.5px] leading-tight text-muted">
+          {m.role} · {m.place}
         </span>
-        <span className="mt-0.5 block text-[12.5px] leading-tight text-muted">{m.role} · {m.place}</span>
+        <span className="mt-1.5 flex gap-3 text-[12px] leading-none">
+          {m.links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${m.name} on ${l.label} (opens in a new tab)`}
+              className="border-b border-[#EAE6DF]/30 pb-0.5 text-bone transition-colors duration-500 hover:border-accent"
+            >
+              {l.label} <span aria-hidden="true" className="text-muted">↗</span>
+            </a>
+          ))}
+        </span>
       </span>
-    </>
-  );
-  const cls = `${GLASS} flex items-center gap-3 px-3.5 py-3 transition-[opacity,transform,border-color] duration-700 ease-slow ${active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`;
-  const style = { transitionDelay: active ? `${450 + i * 110}ms` : "0ms" };
-  return m.href ? (
-    <a href={m.href} target="_blank" rel="noopener noreferrer" className={`${cls} hover:border-[#EAE6DF]/40`} style={style}>
-      {body}
-    </a>
-  ) : (
-    <div className={cls} style={style}>
-      {body}
     </div>
   );
 }

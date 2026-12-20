@@ -6,8 +6,9 @@ import DotField from "./DotField";
 import HelloScene from "./HelloScene";
 import { Hint, IndexNav, MobileSwitcher, TopBar } from "./Hud";
 import Panels from "./Panels";
+import ProjectModal from "./ProjectModal";
 import { cssBg, mixPalette, type RGB } from "./palette";
-import { LAST, type TeamMember } from "./stops";
+import { LAST, PROJECTS, type TeamMember } from "./stops";
 import { useReducedMotion } from "./useReducedMotion";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -27,6 +28,12 @@ export default function Stage({ team }: { team: TeamMember[] }) {
   const lockRef = useRef({ until: 0, locked: false, last: 0, acc: 0 });
   const [index, setIndex] = useState(0);
   const [navigated, setNavigated] = useState(false);
+  const [projectId, setProjectId] = useState<string | null>(null);
+  const modalRef = useRef(false);
+  const openProject = useCallback((id: string | null) => {
+    modalRef.current = id !== null;
+    setProjectId(id);
+  }, []);
 
   const go = useCallback(
     (to: number) => {
@@ -60,7 +67,9 @@ export default function Stage({ team }: { team: TeamMember[] }) {
         raf = requestAnimationFrame(tick);
       }
       mixPalette(camRef.current, pal);
-      el?.style.setProperty("--bg", cssBg(pal[0]));
+      const bg = cssBg(pal[0]);
+      el?.style.setProperty("--bg", bg);
+      document.documentElement.style.setProperty("--bg", bg);
     };
     kickRef.current = () => {
       if (!raf) {
@@ -82,6 +91,7 @@ export default function Stage({ team }: { team: TeamMember[] }) {
       go(indexRef.current + dir);
     };
     const onWheel = (e: WheelEvent) => {
+      if (modalRef.current) return;
       e.preventDefault();
       const now = performance.now();
       if (lock.locked) {
@@ -97,6 +107,7 @@ export default function Stage({ team }: { team: TeamMember[] }) {
       if (Math.abs(lock.acc) > 36) step(lock.acc > 0 ? 1 : -1);
     };
     const onKey = (e: KeyboardEvent) => {
+      if (modalRef.current) return;
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
@@ -121,6 +132,7 @@ export default function Stage({ team }: { team: TeamMember[] }) {
       startTarget = e.target;
     };
     const onTouchEnd = (e: TouchEvent) => {
+      if (modalRef.current) return;
       const dy = startY - e.changedTouches[0].clientY;
       if (Math.abs(dy) < 48 || performance.now() - startT > 1100) return;
       if (performance.now() < lock.until) return;
@@ -148,10 +160,12 @@ export default function Stage({ team }: { team: TeamMember[] }) {
   const isHello = index === LAST;
 
   return (
+    <>
     <div
       ref={stageRef}
       className="fixed inset-0 touch-none overflow-hidden"
       style={{ background: "var(--bg)" }}
+      inert={projectId !== null}
     >
       <DotField camRef={camRef} index={index} reduce={reduce} />
       <div
@@ -167,9 +181,11 @@ export default function Stage({ team }: { team: TeamMember[] }) {
       <TopBar index={index} onGo={go} soundOn={ambient.on} onSound={ambient.toggle} />
       <IndexNav index={index} onGo={go} />
       <MobileSwitcher index={index} onGo={go} />
-      <Panels index={index} />
+      <Panels index={index} onOpen={openProject} />
       <HelloScene active={isHello} team={team} />
       <Hint visible={!navigated} />
     </div>
+    <ProjectModal project={PROJECTS.find((p) => p.id === projectId) ?? null} onClose={() => openProject(null)} />
+    </>
   );
 }
