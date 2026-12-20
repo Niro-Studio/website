@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { LangProvider } from "./components/stage/i18n";
 import Landing from "./components/stage/Landing";
 import Stage from "./components/stage/Stage";
 import { TEAM, type TeamMember } from "./components/stage/stops";
@@ -18,9 +19,9 @@ function withPhoto(m: TeamMember): TeamMember {
 
 export default function Home() {
   return (
-    <>
+    <LangProvider>
       <Stage />
       <Landing team={TEAM.map(withPhoto)} />
-    </>
+    </LangProvider>
   );
 }

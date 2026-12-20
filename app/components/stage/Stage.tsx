@@ -7,7 +7,8 @@ import { Hint, IndexNav, MobileSwitcher, TopBar } from "./Hud";
 import Panels from "./Panels";
 import ProjectModal from "./ProjectModal";
 import { cssBg, mixPalette, type RGB } from "./palette";
-import { LAST, PROJECTS } from "./stops";
+import { useContent } from "./i18n";
+import { LAST } from "./stops";
 import { useReducedMotion } from "./useReducedMotion";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -18,6 +19,7 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
  */
 export default function Stage() {
   const reduce = useReducedMotion();
+  const { projects } = useContent();
   const ambient = useAmbient();
   const { chime, follow } = ambient;
   const stageRef = useRef<HTMLDivElement>(null);
@@ -228,7 +230,7 @@ export default function Stage() {
         <Hint visible={!navigated} />
       </div>
     </div>
-    <ProjectModal project={PROJECTS.find((p) => p.id === projectId) ?? null} onClose={() => openProject(null)} />
+    <ProjectModal project={projects.find((p) => p.id === projectId) ?? null} onClose={() => openProject(null)} />
     </>
   );
 }

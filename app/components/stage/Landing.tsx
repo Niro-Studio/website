@@ -3,14 +3,17 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import HelloArt from "./HelloArt";
+import { LangToggle } from "./Hud";
+import { useContent, useLang } from "./i18n";
 import { EMAIL, PROJECTS, type TeamMember } from "./stops";
 
 const LINK =
   "text-[14px] text-bone/70 underline decoration-[#EAE6DF]/25 underline-offset-[5px] transition-colors duration-500 hover:text-bone hover:decoration-accent";
 
 function Member({ m }: { m: TeamMember }) {
+  const { ui } = useLang();
   const first = m.name.split(" ")[0];
-  const contacts = [...m.links, { label: "Email", href: `mailto:${EMAIL}?subject=${encodeURIComponent(`For ${first}`)}` }];
+  const contacts = [...m.links, { label: ui.email, href: `mailto:${EMAIL}?subject=${encodeURIComponent(`For ${first}`)}` }];
   return (
     <article className="group flex flex-col items-start">
       <div className="relative mt-9" style={{ ["--tone" as string]: m.tone }}>
@@ -24,7 +27,7 @@ function Member({ m }: { m: TeamMember }) {
           {m.photo ? (
             <Image
               src={m.photo}
-              alt={`Pixel portrait of ${m.name}`}
+              alt={`${ui.portraitOf} ${m.name}`}
               fill
               sizes="120px"
               unoptimized
@@ -57,6 +60,7 @@ function Member({ m }: { m: TeamMember }) {
 }
 
 function SayHello({ team }: { team: TeamMember[] }) {
+  const { ui } = useLang();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copy = async () => {
@@ -75,10 +79,10 @@ function SayHello({ team }: { team: TeamMember[] }) {
         <HelloArt />
         <div className="relative z-10 flex flex-col items-start p-7 md:px-14 md:py-10 md:pr-[40%]">
           <h2 id="hello-title" className="m-0 text-[clamp(30px,4vw,54px)] font-light leading-[1.04] tracking-[-0.03em] text-bone">
-            Let’s build something <em className="block text-[1.06em]">worth keeping.</em>
+            {ui.helloTitle.pre}<em className="block text-[1.06em]">{ui.helloTitle.em}</em>
           </h2>
           <p className="m-0 mt-4 max-w-[44ch] text-[16px] leading-[1.55] text-[#9A968E]">
-            Write directly to the three of us. No account managers, no forms.
+            {ui.helloLine}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
@@ -93,7 +97,7 @@ function SayHello({ team }: { team: TeamMember[] }) {
               aria-label={`Copy email address ${EMAIL}`}
               className="cursor-pointer rounded-full border border-[#EAE6DF]/15 bg-transparent px-4 py-3.5 text-[14px] text-[#EAE6DF]/80 transition-colors duration-500 hover:border-[#EAE6DF]/40 hover:text-bone"
             >
-              <span role="status" aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span>
+              <span role="status" aria-live="polite">{copied ? ui.copied : ui.copyEmail}</span>
             </button>
           </div>
           <div className="mt-6 flex items-center gap-3">
@@ -108,7 +112,7 @@ function SayHello({ team }: { team: TeamMember[] }) {
                 </li>
               ))}
             </ul>
-            <p className="m-0 text-[13.5px] text-[#9A968E]">Replies directly from Emilio, Sebas, or Tamara.</p>
+            <p className="m-0 text-[13.5px] text-[#9A968E]">{ui.repliesFrom}</p>
           </div>
         </div>
       </div>
@@ -140,13 +144,14 @@ function CostaRicaTime() {
 const FOOT_LINK = "text-[14px] text-bone/70 transition-colors duration-500 hover:text-bone";
 
 function Footer() {
+  const { ui } = useLang();
   const work = PROJECTS.map((p) => ({ name: p.name, href: p.links[0].href }));
   return (
     <footer className="mx-auto w-full max-w-5xl px-[var(--pad)]">
       <div className="border-t border-[#EAE6DF]/10 pt-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-2.5 text-[14px] text-bone/70">
-            <p className="m-0 text-bone/85">Costa Rica · Coast · Mountain · City</p>
+            <p className="m-0 text-bone/85">{ui.places}</p>
             <p className="m-0">
               <CostaRicaTime />
             </p>
@@ -166,10 +171,13 @@ function Footer() {
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className={`${FOOT_LINK} cursor-pointer border-0 bg-transparent p-0`}
               >
-                Back to top ↑
+                {ui.backTop}
               </button>
             </nav>
-            <p className="m-0 text-[13px] text-bone/50">© 2026 Niro Studio</p>
+            <div className="flex items-center gap-4">
+              <LangToggle />
+              <p className="m-0 text-[13px] text-bone/50">© 2026 Niro Studio</p>
+            </div>
           </div>
         </div>
 
@@ -188,7 +196,9 @@ function Footer() {
 }
 
 /** Normal vertical-scroll page that slides over the pinned halftone stage. */
-export default function Landing({ team }: { team: TeamMember[] }) {
+export default function Landing({ team: baseTeam }: { team: TeamMember[] }) {
+  const { ui } = useLang();
+  const { team } = useContent(baseTeam);
   return (
     <div
       id="studio"
@@ -202,9 +212,9 @@ export default function Landing({ team }: { team: TeamMember[] }) {
         style={{ opacity: "var(--land, 0)" }}
       />
       <section aria-labelledby="team-title" className="mx-auto w-full max-w-5xl px-[var(--pad)] pb-[clamp(72px,12vh,140px)] pt-[clamp(72px,14vh,160px)]">
-        <p className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-bone/60">04 · Studio</p>
+        <p className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-bone/60">{ui.studioEyebrow}</p>
         <h2 id="team-title" className="m-0 mt-4 text-[clamp(32px,4.4vw,60px)] font-light leading-[1.05] tracking-[-0.025em]">
-          Three founders, <em className="text-[1.06em]">one path</em>.
+          {ui.teamTitle.pre}<em className="text-[1.06em]">{ui.teamTitle.em}</em>{ui.teamTitle.post}
         </h2>
         <div className="mt-[clamp(40px,8vh,88px)] grid gap-14 md:grid-cols-3 md:gap-8 lg:gap-12">
           {team.map((m) => (

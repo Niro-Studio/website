@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { useLang } from "./i18n";
 import ProjectArt from "./ProjectArt";
 import type { Project } from "./stops";
 
 /** Full write-up of a product: logo, explanation, how it works, facts and links. */
 export default function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  const { ui } = useLang();
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
@@ -44,7 +46,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={ui.close}
           className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-[#EAE6DF]/25 bg-transparent text-bone transition-colors duration-500 hover:border-[#EAE6DF]/60"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -88,7 +90,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                     className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[14px] transition-colors duration-500 ${i === 0 ? "border-[#EAE6DF] bg-[#EAE6DF] text-[#0B0B0C] hover:bg-transparent hover:text-bone" : "border-[#EAE6DF]/30 text-bone hover:border-[#EAE6DF]/70"}`}
                   >
                     {l.label} <span aria-hidden="true">↗</span>
-                    <span className="sr-only">(opens in a new tab)</span>
+                    <span className="sr-only">{ui.newTab}</span>
                   </a>
                 </li>
               ))}
@@ -98,11 +100,11 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
           <div className="flex flex-col gap-9">
             <p className="m-0 max-w-[60ch] text-[17px] leading-[1.65] text-bone">{p.summary}</p>
             <section>
-              <h3 className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">The problem</h3>
+              <h3 className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">{ui.problem}</h3>
               <p className="m-0 mt-3 max-w-[60ch] text-[15.5px] leading-[1.65] text-muted">{p.problem}</p>
             </section>
             <section>
-              <h3 className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">How it works</h3>
+              <h3 className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">{ui.how}</h3>
               <ol className="m-0 mt-4 flex list-none flex-col gap-4 p-0">
                 {p.steps.map((s, i) => (
                   <li key={s.title} className="grid grid-cols-[28px_1fr] gap-3">
@@ -116,7 +118,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
               </ol>
             </section>
             <section>
-              <h3 className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">At a glance</h3>
+              <h3 className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">{ui.glance}</h3>
               <dl className="m-0 mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-[150px_1fr]">
                 {p.facts.map((f) => (
                   <div key={f.label} className="contents">

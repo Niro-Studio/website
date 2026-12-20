@@ -74,7 +74,8 @@ export default function DotField({
       gw = Math.ceil(W / CELL);
       gh = Math.ceil(H / CELL);
       const desktop = W >= 1024;
-      sh = desktop ? gh : Math.floor(gh * 0.5);
+      // on phones the scene only fills the band above the (bottom anchored) narrative panel
+      sh = desktop ? gh : Math.floor(Math.max(gh * 0.25, Math.min(gh * 0.42, (H - 84 - 400) / CELL)));
       off.width = gw;
       off.height = gh;
       img = octx.createImageData(gw, gh);
@@ -110,8 +111,8 @@ export default function DotField({
             const dr = Math.hypot((px - cx) / (pw / 2 + 210), (py - H * 0.74) / (H * 0.4));
             mR[y * gw + x] = smooth(sat((1.2 - dr) / 0.8));
           } else {
-            const dr = rectDist(px, py, 0, H * 0.5, W, H);
-            mR[y * gw + x] = smooth(sat(1 - dr / 60));
+            const dr = rectDist(px, py, 0, sh * CELL * 0.95, W, H);
+            mR[y * gw + x] = smooth(sat(1 - dr / 40));
           }
         }
     };

@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { PANELS, PROJECTS } from "./stops";
+import { useContent, useLang } from "./i18n";
 
 /** Bottom-right narrative panel. All panels are stacked; the active one fades in. */
 export default function Panels({ index, onOpen }: { index: number; onOpen: (id: string) => void }) {
+  const { panels: PANELS, projects: PROJECTS } = useContent();
+  const { ui } = useLang();
   return (
     <div className="pointer-events-none absolute inset-x-5 bottom-[84px] z-10 lg:inset-x-auto lg:right-[var(--pad)] lg:bottom-[clamp(40px,8vh,84px)] lg:w-[min(430px,32vw)] lg:min-w-[340px]">
       <div
@@ -65,13 +67,13 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
                               {!pr.logo.withName && <span className="text-[20px] font-light tracking-[-0.01em] text-bone">{pr.name}</span>}
                               {pr.logo.withName && <span className="sr-only">{pr.name}</span>}
                             </span>
-                            <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-0.5 group-hover:text-bone">Read more →</span>
+                            <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-0.5 group-hover:text-bone">{ui.readMore}</span>
                           </span>
                           <span className="mt-1.5 block text-[14px] leading-[1.5] text-muted">{pr.tagline}</span>
                           {pr.badge && (
                             <span className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#EAE6DF]/20 px-2.5 py-0.5 text-[11.5px] text-bone">
                               <span aria-hidden="true" className="h-[5px] w-[5px] rounded-full bg-accent" />
-                              Funded by SDF
+                              {ui.fundedShort}
                             </span>
                           )}
                         </button>

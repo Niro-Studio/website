@@ -1,9 +1,30 @@
 "use client";
 
 import Image from "next/image";
+import { useLang } from "./i18n";
 import { STOPS } from "./stops";
 
 const GLASS = "backdrop-blur-md bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] border border-[#EAE6DF]/15";
+
+export function LangToggle({ className = "" }: { className?: string }) {
+  const { lang, setLang, ui } = useLang();
+  return (
+    <div role="group" aria-label={ui.langLabel} className={`${GLASS} flex h-10 items-center rounded-full px-1 text-[12.5px] tracking-[0.06em] ${className}`}>
+      {(["en", "es"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          lang={l}
+          className={`h-8 cursor-pointer rounded-full border-0 px-2.5 uppercase transition-colors duration-500 ${lang === l ? "bg-[#EAE6DF]/15 text-bone" : "bg-transparent text-muted hover:text-bone"}`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function TopBar({
   onGo,
@@ -16,12 +37,13 @@ export function TopBar({
   soundOn: boolean;
   onSound: () => void;
 }) {
+  const { ui } = useLang();
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-[var(--pad)] py-5 lg:py-7">
       <button
         type="button"
         onClick={() => onGo(0)}
-        aria-label="Niro, back to the first scene"
+        aria-label={ui.backToFirst}
         className="pointer-events-auto inline-flex border-0 bg-transparent p-0 transition-opacity duration-700 hover:opacity-70"
       >
         <Image
@@ -33,12 +55,13 @@ export function TopBar({
           className="block h-[24px] w-auto lg:h-[28px]"
         />
       </button>
-      <div className="pointer-events-auto flex items-center gap-2.5">
+      <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
+        <LangToggle />
         <button
           type="button"
           onClick={onSound}
           aria-pressed={soundOn}
-          aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"}
+          aria-label={soundOn ? ui.soundOff : ui.soundOn}
           className={`${GLASS} grid h-10 w-10 place-items-center rounded-full text-bone transition-colors duration-500 hover:border-[#EAE6DF]/40`}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -58,7 +81,7 @@ export function TopBar({
           onClick={onContact}
           className={`${GLASS} rounded-full px-5 py-2.5 text-[14px] font-normal tracking-[0.01em] text-bone transition-colors duration-500 hover:border-[#EAE6DF]/40`}
         >
-          Say hello
+          {ui.sayHello}
         </button>
       </div>
     </header>
@@ -67,9 +90,10 @@ export function TopBar({
 
 /** Left chapter index (desktop). */
 export function IndexNav({ index, onGo, onContact }: { index: number; onGo: (i: number) => void; onContact: () => void }) {
+  const { ui } = useLang();
   return (
     <nav
-      aria-label="Chapters"
+      aria-label={ui.chapters}
       className="absolute left-[var(--pad)] top-1/2 z-20 hidden w-[200px] -translate-y-1/2 lg:block"
     >
       <div
@@ -90,7 +114,7 @@ export function IndexNav({ index, onGo, onContact }: { index: number; onGo: (i: 
               >
                 <span className="w-[22px] text-[11px] tracking-[0.12em] tabular-nums text-muted/70">{s.num}</span>
                 <span className="relative">
-                  {s.label}
+                  {ui.navLabels[i]}
                   <span
                     aria-hidden="true"
                     className={`absolute -bottom-0.5 left-0 h-px bg-bone transition-[width] duration-700 ease-slow ${active ? "w-full" : "w-0 group-hover:w-1/3"}`}
@@ -108,7 +132,7 @@ export function IndexNav({ index, onGo, onContact }: { index: number; onGo: (i: 
           >
             <span className="w-[22px] text-[11px] tracking-[0.12em] tabular-nums text-muted/70">{String(STOPS.length + 1).padStart(2, "0")}</span>
             <span className="relative">
-              Studio &amp; Contact
+              {ui.contactNav}
               <span aria-hidden="true" className="absolute -bottom-0.5 left-0 h-px w-0 bg-bone transition-[width] duration-700 ease-slow group-hover:w-1/3" />
             </span>
           </button>
@@ -120,9 +144,10 @@ export function IndexNav({ index, onGo, onContact }: { index: number; onGo: (i: 
 
 /** Bottom progress switcher (mobile and tablet). */
 export function MobileSwitcher({ index, onGo }: { index: number; onGo: (i: number) => void }) {
+  const { ui } = useLang();
   return (
     <nav
-      aria-label="Scenes"
+      aria-label={ui.scenes}
       className="absolute inset-x-4 bottom-4 z-20 flex items-center gap-1.5 lg:hidden"
     >
       {STOPS.map((s, i) => (
@@ -130,7 +155,7 @@ export function MobileSwitcher({ index, onGo }: { index: number; onGo: (i: numbe
           key={s.id}
           type="button"
           onClick={() => onGo(i)}
-          aria-label={s.label}
+          aria-label={ui.navLabels[i]}
           aria-current={i === index ? "step" : undefined}
           className="group flex h-8 flex-1 items-center border-0 bg-transparent p-0"
         >
@@ -144,14 +169,15 @@ export function MobileSwitcher({ index, onGo }: { index: number; onGo: (i: numbe
 }
 
 export function Hint({ visible }: { visible: boolean }) {
+  const { ui } = useLang();
   return (
     <p
       aria-hidden={!visible}
       className={`pointer-events-none absolute inset-x-0 bottom-9 z-10 m-0 flex items-center justify-center gap-2 text-[12px] tracking-[0.08em] text-muted transition-opacity duration-1000 lg:bottom-7 ${visible ? "opacity-100" : "opacity-0"}`}
     >
       <span className="hint-arrow inline-block animate-[hint-bob_2.4s_ease-in-out_infinite]" aria-hidden="true">↓</span>
-      <span className="hidden lg:inline">Scroll or use ↑ ↓</span>
-      <span className="lg:hidden">Swipe up</span>
+      <span className="hidden lg:inline">{ui.scrollHint}</span>
+      <span className="lg:hidden">{ui.swipeHint}</span>
     </p>
   );
 }
