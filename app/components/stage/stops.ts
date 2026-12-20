@@ -9,10 +9,8 @@ export type Stop = {
 
 export const STOPS: Stop[] = [
   { id: "path", label: "Path", num: "01", tint: "#143A5C" },
-  { id: "craft", label: "Craft", num: "02", tint: "#3A2F5C" },
-  { id: "work", label: "Work", num: "03", tint: "#183D30" },
-  { id: "team", label: "Team", num: "04", tint: "#9A422C" },
-  { id: "hello", label: "Say hello", num: "05", tint: "#262933" },
+  { id: "work", label: "Work", num: "02", tint: "#183D30" },
+  { id: "craft", label: "Craft", num: "03", tint: "#9A422C" },
 ];
 
 export const LAST = STOPS.length - 1;
@@ -141,7 +139,7 @@ export type Panel = {
   projects?: string[];
 };
 
-/** Narrative panel for stops 0 to 2. The final stop uses the hello scene instead. */
+/** Narrative panel for the three scenes. */
 export const PANELS: Panel[] = [
   {
     eyebrow: "01 · Path",
@@ -151,7 +149,13 @@ export const PANELS: Panel[] = [
     ],
   },
   {
-    eyebrow: "02 · What we do",
+    eyebrow: "02 · Work",
+    title: { pre: "Two products, ", em: "built quietly", post: "." },
+    body: [],
+    projects: ["samehere", "waytern"],
+  },
+  {
+    eyebrow: "03 · Craft",
     title: { pre: "What we ", em: "do", post: "." },
     body: [],
     items: [
@@ -168,12 +172,6 @@ export const PANELS: Panel[] = [
         text: "Architecture reviews, product direction and technical strategy for founding teams.",
       },
     ],
-  },
-  {
-    eyebrow: "03 · Selected work",
-    title: { pre: "Two products, ", em: "built quietly", post: "." },
-    body: [],
-    projects: ["samehere", "waytern"],
   },
 ];
 

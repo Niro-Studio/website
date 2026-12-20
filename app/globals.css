@@ -18,7 +18,7 @@
 @layer base {
   html,
   body {
-    height: 100%;
+    min-height: 100%;
     background: var(--bg);
     color: var(--color-bone);
     color-scheme: dark;
@@ -29,7 +29,7 @@
     font-weight: 300;
     font-size: 16px;
     line-height: 1.55;
-    overflow: hidden;
+    overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
   }
   em {

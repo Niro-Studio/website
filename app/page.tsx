@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import Landing from "./components/stage/Landing";
 import Stage from "./components/stage/Stage";
 import { TEAM, type TeamMember } from "./components/stage/stops";
 
@@ -16,5 +17,10 @@ function withPhoto(m: TeamMember): TeamMember {
 }
 
 export default function Home() {
-  return <Stage team={TEAM.map(withPhoto)} />;
+  return (
+    <>
+      <Stage />
+      <Landing team={TEAM.map(withPhoto)} />
+    </>
+  );
 }

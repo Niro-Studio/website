@@ -3,13 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAmbient } from "./audio";
 import DotField from "./DotField";
-import HelloScene from "./HelloScene";
 import { Hint, IndexNav, MobileSwitcher, TopBar } from "./Hud";
 import Panels from "./Panels";
 import ProjectModal from "./ProjectModal";
-import TeamScene from "./TeamScene";
 import { cssBg, mixPalette, type RGB } from "./palette";
-import { LAST, PROJECTS, type TeamMember } from "./stops";
+import { LAST, PROJECTS } from "./stops";
 import { useReducedMotion } from "./useReducedMotion";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -18,11 +16,12 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
  * A single 100vh stage. Wheel, swipe, arrow keys and the index move the camera between
  * stops; the halftone field, ambient tint, panels and final landscape follow it.
  */
-export default function Stage({ team }: { team: TeamMember[] }) {
+export default function Stage() {
   const reduce = useReducedMotion();
   const ambient = useAmbient();
   const { chime } = ambient;
   const stageRef = useRef<HTMLDivElement>(null);
+  const uiRef = useRef<HTMLDivElement>(null);
   const camRef = useRef(0);
   const indexRef = useRef(0);
   const kickRef = useRef<() => void>(() => {});
@@ -82,17 +81,55 @@ export default function Stage({ team }: { team: TeamMember[] }) {
     return () => cancelAnimationFrame(raf);
   }, [reduce]);
 
+  const toLanding = useCallback(
+    (smooth = true) => {
+      const el = document.getElementById("studio");
+      const top = el ? el.offsetTop : window.innerHeight;
+      window.scrollTo({ top, behavior: smooth && !reduce ? "smooth" : "auto" });
+    },
+    [reduce],
+  );
+
+  /* Scroll past the last scene: the stage UI fades as the matte-black page slides over it. */
+  useEffect(() => {
+    let was = window.scrollY > 2;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const p = clamp(y / window.innerHeight, 0, 1);
+      document.documentElement.style.setProperty("--land", String(clamp(y / (window.innerHeight * 0.25), 0, 1)));
+      const ui = uiRef.current;
+      if (ui) {
+        ui.style.opacity = String(1 - clamp(p * 2.5, 0, 1));
+        ui.toggleAttribute("inert", p > 0.3);
+      }
+      const now = y > 2;
+      if (was && !now) {
+        // back at the top: ignore wheel inertia so it does not skip a scene
+        lockRef.current.until = performance.now() + 700;
+        lockRef.current.locked = true;
+        lockRef.current.acc = 0;
+      }
+      was = now;
+    };
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   /* Input: wheel (with inertia lock), swipe and keyboard. */
   useEffect(() => {
     const lock = lockRef.current;
+    const landed = () => window.scrollY > 2;
     const step = (dir: number) => {
       lock.until = performance.now() + 800;
       lock.locked = true;
       lock.acc = 0;
-      go(indexRef.current + dir);
+      if (dir > 0 && indexRef.current === LAST) toLanding();
+      else go(indexRef.current + dir);
     };
     const onWheel = (e: WheelEvent) => {
-      if (modalRef.current) return;
+      if (modalRef.current || landed()) return;
       e.preventDefault();
       const now = performance.now();
       if (lock.locked) {
@@ -108,8 +145,10 @@ export default function Stage({ team }: { team: TeamMember[] }) {
       if (Math.abs(lock.acc) > 36) step(lock.acc > 0 ? 1 : -1);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (modalRef.current) return;
+      if (modalRef.current || landed()) return;
       if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
         step(1);
@@ -126,14 +165,16 @@ export default function Stage({ team }: { team: TeamMember[] }) {
     };
     let startY = 0;
     let startT = 0;
+    let startScroll = 0;
     let startTarget: EventTarget | null = null;
     const onTouchStart = (e: TouchEvent) => {
       startY = e.touches[0].clientY;
       startT = performance.now();
       startTarget = e.target;
+      startScroll = window.scrollY;
     };
     const onTouchEnd = (e: TouchEvent) => {
-      if (modalRef.current) return;
+      if (modalRef.current || startScroll > 2 || landed()) return;
       const dy = startY - e.changedTouches[0].clientY;
       if (Math.abs(dy) < 48 || performance.now() - startT > 1100) return;
       if (performance.now() < lock.until) return;
@@ -156,10 +197,7 @@ export default function Stage({ team }: { team: TeamMember[] }) {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchend", onTouchEnd);
     };
-  }, [go]);
-
-  const isHello = index === LAST;
-  const isTeam = index === LAST - 1;
+  }, [go, toLanding]);
 
   return (
     <>
@@ -180,13 +218,13 @@ export default function Stage({ team }: { team: TeamMember[] }) {
         className="stage-grain pointer-events-none absolute -inset-[10%] z-[5]"
       />
 
-      <TopBar index={index} onGo={go} soundOn={ambient.on} onSound={ambient.toggle} />
-      <IndexNav index={index} onGo={go} />
-      <MobileSwitcher index={index} onGo={go} />
-      <Panels index={index} onOpen={openProject} />
-      <TeamScene active={isTeam} team={team} />
-      <HelloScene active={isHello} />
-      <Hint visible={!navigated} />
+      <div ref={uiRef} className="absolute inset-0 z-10">
+        <TopBar onGo={go} onContact={() => toLanding()} soundOn={ambient.on} onSound={ambient.toggle} />
+        <IndexNav index={index} onGo={go} onContact={() => toLanding()} />
+        <MobileSwitcher index={index} onGo={go} />
+        <Panels index={index} onOpen={openProject} />
+        <Hint visible={!navigated} />
+      </div>
     </div>
     <ProjectModal project={PROJECTS.find((p) => p.id === projectId) ?? null} onClose={() => openProject(null)} />
     </>

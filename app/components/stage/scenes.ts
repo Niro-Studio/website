@@ -1,12 +1,12 @@
 /**
  * Flat 2D side-view landscapes painted into a low-resolution palette-index buffer,
  * using ordered (Bayer) dither so every layer reads like a riso print.
- * 0 coast, 1 hills, 2 mountain, 3 city, 4 final horizon. One ribbon (the path) rides all of them.
+ * 0 coast, 1 highlands, 2 city. One ribbon (the path) rides all of them.
  */
 import { ACCENT, BG, BONE, DEEP, MID } from "./palette";
 
 export type Grid = { gw: number; gh: number; sh: number; buf: Uint8Array; t: number; cam: number; px: number };
-export const SCENE_COUNT = 5;
+export const SCENE_COUNT = 3;
 
 const sat = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -60,21 +60,14 @@ function fill(g: Grid, x: number, ya: number, yb: number, on: number, off: numbe
 }
 
 const sft = (g: Grid, d: number) => g.cam * g.gw * 0.3 * d + g.px * g.gw * 0.012 * d;
-const ridge = (x: number, s: number) =>
-  Math.sin(x * 0.013 + s) * 0.5 + Math.sin(x * 0.028 + s * 2.3) * 0.27 + Math.sin(x * 0.065 + s * 4.1) * 0.11;
 
 /* Where the ribbon rides, per scene (the top edge of the foreground ground). */
 export function groundTop(k: number, x: number, g: Grid) {
-  const { gw, sh } = g;
+  const { sh } = g;
   const X = x + sft(g, 1);
   if (k === 0) return sh * 0.84 + sh * 0.022 * Math.sin(X * 0.011 + 1) + sh * 0.01 * Math.sin(X * 0.027);
-  if (k === 1) return sh * 0.82 + sh * 0.025 * Math.sin(X * 0.012 + 2) + sh * 0.012 * Math.sin(X * 0.031);
-  if (k === 2)
-    return (
-      sh * (0.8 - 0.15 * smooth(sat(x / (gw * 0.9)))) + sh * 0.016 * Math.sin(X * 0.02 + 2) + sh * 0.008 * Math.sin(X * 0.055)
-    );
-  if (k === 3) return sh * 0.8;
-  return sh * 0.9;
+  if (k === 1) return sh * 0.82 + sh * 0.03 * Math.sin(X * 0.008 + 2) + sh * 0.012 * Math.sin(X * 0.021);
+  return sh * 0.8;
 }
 
 function palm(g: Grid, cx: number, by: number, h: number, lean: number) {
@@ -160,34 +153,30 @@ function mountain(g: Grid) {
 
   const mx = gw * 0.62 - sft(g, 0.1);
   const mr = sh * 0.07;
-  for (let y = Math.floor(sh * 0.3 - mr); y <= Math.ceil(sh * 0.3 + mr); y++)
+  for (let y = Math.floor(sh * 0.26 - mr); y <= Math.ceil(sh * 0.26 + mr); y++)
     for (let x = Math.floor(mx - mr); x <= Math.ceil(mx + mr); x++)
-      if (Math.hypot(x - mx, y - sh * 0.3) < mr) put(g, x, y, dot3(x, y) < 0.85 ? BONE : ACCENT);
+      if (Math.hypot(x - mx, y - sh * 0.26) < mr) put(g, x, y, dot3(x, y) < 0.85 ? BONE : ACCENT);
 
-  // volcano cone with a crater and two flat faces
-  const x0 = gw * 0.55 - sft(g, 0.3);
-  const W0 = gw * 0.34;
-  for (let x = Math.max(0, Math.floor(x0 - W0)); x < Math.min(gw, Math.ceil(x0 + W0)); x++) {
-    const u = (x - x0) / W0;
-    const au = Math.abs(u);
-    let y = sh * 0.7 - (sh * 0.7 - sh * 0.26) * Math.pow(1 - au, 1.6);
-    if (au < 0.1) y += sh * 0.03 * (1 - au / 0.1);
-    if (u < 0) fill(g, x, y, sh, ACCENT, MID, 0.75, 0.45, sh * 0.4);
-    else fill(g, x, y, sh, DEEP, MID, 0.7, 0.5, sh * 0.4);
-  }
-
-  for (let i = 1; i <= 3; i++) {
-    const X0 = sft(g, 0.45 + 0.3 * i);
-    const style = [null, [ACCENT, MID, 0.55, 0.3], [ACCENT, DEEP, 0.4, 0.2], [DEEP, DEEP, 1, 1]][i] as number[];
+  // layered, rolling highland ridges: wide low-frequency swells, no peaks
+  const style = [
+    [ACCENT, MID, 0.5, 0.22],
+    [ACCENT, DEEP, 0.42, 0.14],
+    [MID, DEEP, 0.9, 0.7],
+    [DEEP, DEEP, 1, 1],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const X0 = sft(g, 0.35 + 0.3 * i);
     for (let x = 0; x < gw; x++) {
       const X = x + X0;
-      const top = i === 3 ? groundTop(2, x, g) : sh * (0.5 + 0.085 * i) - sh * 0.07 * ridge(X, i * 1.7 + 0.4);
-      fill(g, x, top, sh, style[0], style[1], style[2], style[3], sh * 0.3);
+      const sd = i * 1.9 + 0.6;
+      const swell = Math.sin(X * 0.0055 + sd) * 0.6 + Math.sin(X * 0.0125 + sd * 2.1) * 0.3 + Math.sin(X * 0.028 + sd * 3.3) * 0.1;
+      const top = i === 3 ? groundTop(1, x, g) : sh * (0.44 + 0.095 * i) - sh * 0.085 * swell;
+      fill(g, x, top, sh, style[i][0], style[i][1], style[i][2], style[i][3], sh * 0.3);
       if (i < 3) {
         fill(g, x, top, top + 1.5, BONE, -1, 0.5, 0.5, 1);
         // drifting mist band that hugs the ridge
         const m = 0.5 + 0.5 * Math.sin(X * 0.012 + t * 0.25 + i * 3);
-        fill(g, x, top - sh * 0.015, top + sh * 0.045, BONE, -1, 0.05 + 0.4 * m, 0.0, sh * 0.06);
+        fill(g, x, top - sh * 0.015, top + sh * 0.05, BONE, -1, 0.05 + 0.4 * m, 0.0, sh * 0.065);
       }
       if (i >= 2) {
         // pine silhouettes planted along the ridge
@@ -211,7 +200,7 @@ function city(g: Grid) {
   const gy = Math.floor(sh * 0.8);
   for (let x = 0; x < gw; x++) fill(g, x, 0, gy, MID, BG, 0, 0.75, gy);
 
-  const sx = gw * 0.6 - sft(g, 0.1);
+  const sx = gw * 0.38 - sft(g, 0.1);
   const sy = sh * 0.36;
   const sr = sh * 0.15;
   for (let y = Math.floor(sy - sr * 1.8); y <= Math.min(gy, Math.ceil(sy + sr * 1.8)); y++)
@@ -263,80 +252,7 @@ function city(g: Grid) {
   }
 }
 
-function horizon(g: Grid) {
-  const { gw, sh, t } = g;
-  const hz = Math.floor(sh * 0.62);
-  for (let x = 0; x < gw; x++) fill(g, x, 0, hz, MID, BG, 0, 0.6, hz);
-  for (let y = 0; y < hz * 0.8; y++)
-    for (let x = 0; x < gw; x++) if (hash(x * 12.9 + y * 78.2) > 0.9986) put(g, x, y, BONE);
-
-  const sx = gw * 0.5;
-  const sr = sh * 0.17;
-  for (let y = Math.floor(hz - sr * 2); y <= hz; y++)
-    for (let x = Math.floor(sx - sr * 2); x <= Math.ceil(sx + sr * 2); x++) {
-      const d = Math.hypot(x - sx, y - hz) / sr;
-      if (d < 1) put(g, x, y, 1 - 0.4 * ((hz - y) / sr) > dot3(x, y) ? ACCENT : BONE);
-      else if (d < 2 && 0.4 * (1 - (d - 1)) > th(x, y)) put(g, x, y, ACCENT);
-    }
-  for (let x = 0; x < gw; x++) {
-    put(g, x, hz, BONE);
-    // calm water: soft stripes with a column of light under the sun
-    for (let y = hz + 1; y < sh; y++) {
-      const d = y - hz;
-      const stripe = fr(d / (3 + d * 0.07) + Math.sin(x * 0.02 + t * 0.3) * 0.1) < 0.45;
-      const near = Math.abs(x - sx) < sr * (0.3 + 0.7 * (1 - Math.exp(-d / (sh * 0.1)))) ? 1 : 0;
-      const tone = (0.2 + 0.5 * near) * Math.exp(-d / (sh * 0.3)) * (1 - smooth(sat((y - sh * 0.72) / (sh * 0.1))));
-      if (stripe && tone > th(x, y)) put(g, x, y, near ? ACCENT : MID);
-    }
-  }
-}
-
-function hills(g: Grid) {
-  const { gw, sh, t } = g;
-  const hz = Math.floor(sh * 0.7);
-  for (let x = 0; x < gw; x++) fill(g, x, 0, hz, MID, BG, 0, 0.6, hz);
-
-  // low rose sun
-  const sx = gw * 0.72 - sft(g, 0.1);
-  const sy = sh * 0.36;
-  const sr = sh * 0.1;
-  for (let y = Math.floor(sy - sr * 2); y <= Math.ceil(sy + sr * 2); y++)
-    for (let x = Math.floor(sx - sr * 2); x <= Math.ceil(sx + sr * 2); x++) {
-      const d = Math.hypot(x - sx, y - sy) / sr;
-      if (d < 1) put(g, x, y, 1 - 0.45 * ((y - (sy - sr)) / (2 * sr)) > dot3(x, y) ? ACCENT : BONE);
-      else if (d < 2 && 0.35 * (1 - (d - 1)) > th(x, y)) put(g, x, y, ACCENT);
-    }
-  // a few birds
-  for (const [bx, by] of [[0.58, 0.2], [0.63, 0.16], [0.52, 0.25]] as const) {
-    const x0 = Math.round(gw * bx - sft(g, 0.2));
-    const y0 = Math.round(sh * by + Math.sin(t * 0.9 + bx * 9) * 1.5);
-    for (let k = 0; k < 4; k++) {
-      put(g, x0 - k, y0 + (k >> 1), BONE);
-      put(g, x0 + 4 + k, y0 + (k >> 1), BONE);
-    }
-  }
-
-  // rolling terraced fields, far to near, with contour rows
-  for (let i = 0; i < 3; i++) {
-    const X0 = sft(g, 0.5 + 0.3 * i);
-    const style = [[ACCENT, MID, 0.45], [MID, BG, 0.7], [DEEP, BG, 0.75]][i];
-    for (let x = 0; x < gw; x++) {
-      const X = x + X0;
-      const top = sh * (0.5 + 0.1 * i) - sh * 0.08 * (Math.sin(X * 0.009 + i * 1.7) * 0.6 + Math.sin(X * 0.021 + i) * 0.3);
-      fill(g, x, top, sh, style[0], style[1], style[2], style[2], 1);
-      fill(g, x, top, top + 1.5, BONE, -1, 0.55, 0.55, 1);
-      const y0 = Math.ceil(top);
-      for (let y = y0 + 6; y < sh; y += 7 + i * 2) if (0.4 > th(x, y)) put(g, x, y, BONE);
-    }
-  }
-  for (let x = 0; x < gw; x++) {
-    const y = groundTop(1, x, g);
-    fill(g, x, y, sh, DEEP, DEEP, 1, 1, 1);
-    fill(g, x, y, y + 5, ACCENT, -1, 0.7, 0.1, 5);
-  }
-}
-
-const FNS = [coast, hills, mountain, city, horizon];
+const FNS = [coast, mountain, city];
 export const paintScene = (k: number, g: Grid) => {
   g.buf.fill(BG);
   FNS[k](g);
@@ -347,19 +263,17 @@ export function ribbon(g: Grid, cam: number) {
   const { gw, t } = g;
   const i = Math.min(SCENE_COUNT - 2, Math.floor(cam));
   const f = smooth(sat(cam - i));
-  const fin = smooth(sat(cam - 3));
   const xT = Math.floor(gw * 0.34);
   let yT = 0;
   for (let x = 0; x < gw; x++) {
     const a = groundTop(i, x, g);
     const y = Math.round(a + (groundTop(i + 1, x, g) - a) * f) - 2;
-    const tone = 1 + (sat(2.4 * (1 - Math.abs((x / gw) * 2 - 1))) - 1) * fin;
-    const rows = fin < 0.5 ? [-1, 0] : [0];
-    for (const dy of rows) if (tone > th(x, y + dy)) put(g, x, y + dy, BONE);
-    if (((Math.floor((x - t * 14) / 5) & 1) === 0) && tone > th(x, y + 3)) put(g, x, y + 3, ACCENT);
+    put(g, x, y - 1, BONE);
+    put(g, x, y, BONE);
+    if (((Math.floor((x - t * 14) / 5) & 1) === 0) && 1 > th(x, y + 3)) put(g, x, y + 3, ACCENT);
     if (x === xT) yT = y;
   }
-  if (fin < 0.85) {
+  {
     const cy = yT - 5;
     for (let dy = -4; dy <= 4; dy++)
       for (let dx = -4; dx <= 4; dx++) {

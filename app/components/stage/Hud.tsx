@@ -1,22 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { LAST, STOPS } from "./stops";
+import { STOPS } from "./stops";
 
 const GLASS = "backdrop-blur-md bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] border border-[#EAE6DF]/15";
 
 export function TopBar({
-  index,
   onGo,
+  onContact,
   soundOn,
   onSound,
 }: {
-  index: number;
   onGo: (i: number) => void;
+  onContact: () => void;
   soundOn: boolean;
   onSound: () => void;
 }) {
-  const atEnd = index === LAST;
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-[var(--pad)] py-5 lg:py-7">
       <button
@@ -56,10 +55,10 @@ export function TopBar({
         </button>
         <button
           type="button"
-          onClick={() => onGo(atEnd ? 0 : LAST)}
+          onClick={onContact}
           className={`${GLASS} rounded-full px-5 py-2.5 text-[14px] font-normal tracking-[0.01em] text-bone transition-colors duration-500 hover:border-[#EAE6DF]/40`}
         >
-          {atEnd ? "Back to top ↑" : "Say hello"}
+          Say hello
         </button>
       </div>
     </header>
@@ -67,7 +66,7 @@ export function TopBar({
 }
 
 /** Left chapter index (desktop). */
-export function IndexNav({ index, onGo }: { index: number; onGo: (i: number) => void }) {
+export function IndexNav({ index, onGo, onContact }: { index: number; onGo: (i: number) => void; onContact: () => void }) {
   return (
     <nav
       aria-label="Chapters"
@@ -101,6 +100,19 @@ export function IndexNav({ index, onGo }: { index: number; onGo: (i: number) => 
             </li>
           );
         })}
+        <li>
+          <button
+            type="button"
+            onClick={onContact}
+            className="group flex w-full items-baseline gap-3 border-0 bg-transparent py-1.5 text-left text-[15px] text-muted transition-colors duration-500 hover:text-bone"
+          >
+            <span className="w-[22px] text-[11px] tracking-[0.12em] tabular-nums text-muted/70">{String(STOPS.length + 1).padStart(2, "0")}</span>
+            <span className="relative">
+              Studio &amp; Contact
+              <span aria-hidden="true" className="absolute -bottom-0.5 left-0 h-px w-0 bg-bone transition-[width] duration-700 ease-slow group-hover:w-1/3" />
+            </span>
+          </button>
+        </li>
       </ul>
     </nav>
   );

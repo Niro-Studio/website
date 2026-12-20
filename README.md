@@ -5,8 +5,8 @@ Interactive single-viewport "stage" site for Niro Studio. Next.js (App Router), 
 ## Structure
 
 - `app/page.tsx` renders the `Stage` and detects optional team photos.
-- `app/components/stage/` holds the experience: `Stage` (camera + input), `DotField` (halftone canvas), `scenes` (halftone landscapes and the path), `Hud`, `Panels`, `TeamScene`, `HelloScene`, `stops` (all copy), `audio`.
-- Five stops: Path, Craft, Work, Team, Say hello. Edit all copy and team data in `stops.ts`.
+- `app/components/stage/` holds the experience: `Stage` (camera + input), `DotField` (halftone canvas), `scenes` (halftone landscapes and the path), `Hud`, `Panels`, `Landing` (matte-black team + contact page below the stage), `stops` (all copy), `audio`.
+- Three pinned scenes (Path, Work, Craft) then a normal-scroll landing (Team, Say hello, footer). Edit all copy and team data in `stops.ts`.
 - Navigate with wheel, swipe, the left index, or the arrow keys. Reduced motion is respected.
 
 ## Team photos

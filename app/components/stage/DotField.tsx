@@ -96,17 +96,19 @@ export default function DotField({
       mL = new Float32Array(gw * gh);
       mR = new Float32Array(gw * gh);
       const pad = Math.max(20, Math.min(56, W * 0.034));
-      const feather = 150;
-      for (let y = 0; y < gh; y++)
+            for (let y = 0; y < gh; y++)
         for (let x = 0; x < gw; x++) {
           const px = x * CELL;
           const py = y * CELL;
           if (desktop) {
-            const dl = rectDist(px, py, 0, H / 2 - 130, pad + 250, H / 2 + 130);
-            mL[y * gw + x] = smooth(sat(1 - dl / feather));
+            // soft elliptical falloffs: no visible box edges
+            const rx = pad + 360;
+            const dl = Math.hypot(px / rx, (py - H / 2) / (H * 0.38));
+            mL[y * gw + x] = smooth(sat((1.25 - dl) / 0.75));
             const pw = Math.max(340, Math.min(430, W * 0.32));
-            const dr = rectDist(px, py, W - pad - pw - 36, H * 0.46, W, H);
-            mR[y * gw + x] = smooth(sat(1 - dr / (feather + 30)));
+            const cx = W - pad - pw / 2;
+            const dr = Math.hypot((px - cx) / (pw / 2 + 210), (py - H * 0.74) / (H * 0.4));
+            mR[y * gw + x] = smooth(sat((1.2 - dr) / 0.8));
           } else {
             const dr = rectDist(px, py, 0, H * 0.5, W, H);
             mR[y * gw + x] = smooth(sat(1 - dr / 60));
@@ -158,12 +160,11 @@ export default function DotField({
       ribbon(gM, cam);
 
       // negative space behind text
-      const fm = 1 - smooth(sat((cam - 2.2) / 0.6));
       for (let y = 0; y < gh; y++) {
         const row = y * gw;
         for (let x = 0; x < gw; x++) {
           const i = row + x;
-          const m = Math.max(mL[i], mR[i] * fm);
+          const m = Math.max(mL[i], mR[i]);
           if (m > 0.001 && (m > 0.985 || m > th(x, y))) M[i] = 0;
         }
       }
@@ -178,10 +179,12 @@ export default function DotField({
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
+      if (window.scrollY > window.innerHeight * 1.05) return; // hidden behind the landing
       ptr.x += (ptr.tx - ptr.x) * 0.18;
       ptr.y += (ptr.ty - ptr.y) * 0.18;
-      const target = now - ptr.last < 1400 ? 1 : 0;
-      ptr.act += (target - ptr.act) * 0.06;
+      const target = now - ptr.last < 220 ? 1 : 0;
+      ptr.act += (target - ptr.act) * (target ? 0.2 : 0.25);
+      if (ptr.act < 0.02) ptr.act = 0;
       par.x += (par.tx - par.x) * 0.05;
       frame((now - t0) / 1000 + 3);
     };
