@@ -150,7 +150,7 @@ export const PANELS: Panel[] = [
   },
   {
     eyebrow: "02 · Work",
-    title: { pre: "Two products, ", em: "built quietly", post: "." },
+    title: { pre: "Two products, ", em: "built with care", post: "." },
     body: [],
     projects: ["samehere", "waytern"],
   },
