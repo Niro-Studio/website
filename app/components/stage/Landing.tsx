@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import FooterScape from "./FooterScape";
 import { EMAIL, PROJECTS, type TeamMember } from "./stops";
 
 const QA = [
@@ -142,67 +143,124 @@ function CostaRicaTime() {
     return () => clearInterval(id);
   }, []);
   return (
-    <p className="m-0 flex items-center gap-2.5 text-[14px] text-bone/80">
+    <span className="flex items-center gap-2.5">
       <span aria-hidden="true" className="relative flex h-2 w-2">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
       </span>
-      <span>Costa Rica {time && <>· <span className="tabular-nums">{time}</span></>} <span className="text-bone/50">(UTC-6)</span></span>
-    </p>
+      <span>{time ? <>Local time <span className="tabular-nums">{time}</span></> : "Local time"} <span className="text-bone/60">(UTC-6)</span></span>
+    </span>
   );
 }
 
-const FOOT_LINK = "text-[14px] text-bone/70 transition-colors duration-500 hover:text-bone";
+const FOOT_LINK = "text-[14.5px] text-bone/80 transition-colors duration-500 hover:text-bone";
+
+function Col({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <nav aria-label={title} className="flex flex-col gap-3">
+      <p className="m-0 text-[12px] uppercase tracking-[0.18em] text-bone">{title}</p>
+      <span aria-hidden="true" className="mb-1 block h-px w-8 bg-bone/70" />
+      {children}
+    </nav>
+  );
+}
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function HelloForm() {
+  const [msg, setMsg] = useState("");
+  return (
+    <form
+      className="mt-1 flex w-full max-w-[320px]"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const body = msg.trim() ? `&body=${encodeURIComponent(msg.trim())}` : "";
+        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Hello from the web")}${body}`;
+      }}
+    >
+      <label className="sr-only" htmlFor="foot-msg">Tell us what you are working on</label>
+      <input
+        id="foot-msg"
+        value={msg}
+        onChange={(e) => setMsg(e.target.value)}
+        placeholder="What are you working on?"
+        className="min-w-0 flex-1 border border-bone/40 bg-transparent px-3.5 py-3 text-[14px] italic text-bone placeholder:text-bone/60 focus:border-bone focus:outline-none [font-family:var(--font-serif)]"
+      />
+      <button type="submit" aria-label="Send by email" className="grid w-12 flex-none cursor-pointer place-items-center border-0 bg-bone text-[#143A5C] transition-colors duration-500 hover:bg-white">
+        <Icon d="M5 12h14m-5-5 5 5-5 5" />
+      </button>
+    </form>
+  );
+}
 
 function Footer() {
   const work = PROJECTS.map((p) => ({ name: p.name, href: p.links[0].href }));
+  const go = (id: string) => () => {
+    if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+    else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
-    <footer className="relative overflow-hidden border-t border-[#EAE6DF]/10">
-      <div className="mx-auto grid w-full max-w-[1180px] gap-12 px-[var(--pad)] pb-14 pt-[clamp(56px,9vh,96px)] md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="flex flex-col gap-4">
-          <p className="m-0 max-w-[34ch] text-[16px] leading-[1.6] text-bone/85">
+    <footer className="relative overflow-hidden bg-[#143A5C]" style={{ ["--bg" as string]: "#143A5C" }}>
+      <div className="stage-grain pointer-events-none absolute -inset-[10%] opacity-[0.07]" aria-hidden="true" />
+      <div className="relative mx-auto grid w-full max-w-[1280px] gap-12 px-[var(--pad)] pb-10 pt-[clamp(56px,9vh,96px)] md:grid-cols-3 lg:grid-cols-[1.5fr_0.8fr_0.9fr_0.9fr_1.5fr]">
+        <div className="flex flex-col gap-5 md:col-span-3 lg:col-span-1">
+          <Image src="/niro-wordmark-bone.svg" alt="niro" width={374} height={156} className="h-8 w-auto self-start" />
+          <p className="m-0 max-w-[30ch] text-[17px] italic leading-[1.5] text-bone/90 [font-family:var(--font-serif)]">
             An independent studio crafting centralized and decentralized products from Costa Rica, for the world.
           </p>
-          <CostaRicaTime />
-          <p className="m-0 text-[12px] uppercase tracking-[0.16em] text-bone/50">Coast · Mountain · City</p>
+          <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[14.5px] text-bone/90">
+            <li className="flex items-center gap-3">
+              <Icon d="M4 6h16v12H4zM4 7l8 6 8-6" />
+              <a href={`mailto:${EMAIL}`} className="hover:text-bone">{EMAIL}</a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Icon d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+              <span>Costa Rica</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <Icon d="M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              <CostaRicaTime />
+            </li>
+          </ul>
         </div>
-        <nav aria-label="Selected work" className="flex flex-col gap-3">
-          <p className="m-0 text-[11px] uppercase tracking-[0.16em] text-bone/50">Selected work</p>
+
+        <Col title="Studio">
+          <button type="button" onClick={go("top")} className={`${FOOT_LINK} w-fit cursor-pointer border-0 bg-transparent p-0 text-left`}>The path</button>
+          <button type="button" onClick={go("team-title")} className={`${FOOT_LINK} w-fit cursor-pointer border-0 bg-transparent p-0 text-left`}>Team</button>
+          <button type="button" onClick={go("hello-title")} className={`${FOOT_LINK} w-fit cursor-pointer border-0 bg-transparent p-0 text-left`}>Say hello</button>
+        </Col>
+        <Col title="Selected work">
           {work.map((w) => (
             <a key={w.name} href={w.href} target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>
               {w.name} <span aria-hidden="true">↗</span>
             </a>
           ))}
-        </nav>
-        <nav aria-label="Connect" className="flex flex-col gap-3">
-          <p className="m-0 text-[11px] uppercase tracking-[0.16em] text-bone/50">Connect</p>
+        </Col>
+        <Col title="Connect">
           <a href="https://github.com/Niro-Studio" target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>
             GitHub <span aria-hidden="true">↗</span>
           </a>
-          <a href={`mailto:${EMAIL}`} className={FOOT_LINK}>{EMAIL}</a>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className={`${FOOT_LINK} w-fit cursor-pointer border-0 bg-transparent p-0 text-left`}
-          >
-            Back to top ↑
-          </button>
-        </nav>
+          <a href={`mailto:${EMAIL}`} className={FOOT_LINK}>Email</a>
+          <button type="button" onClick={go("top")} className={`${FOOT_LINK} w-fit cursor-pointer border-0 bg-transparent p-0 text-left`}>Back to top ↑</button>
+        </Col>
+        <Col title="Say hello">
+          <p className="m-0 max-w-[30ch] text-[15px] italic leading-[1.5] text-bone/85 [font-family:var(--font-serif)]">
+            Tell us what you are working on and we will reply with honest next steps.
+          </p>
+          <HelloForm />
+        </Col>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1400px] px-[var(--pad)]">
-        <Image
-          src="/niro-wordmark-bone.svg"
-          alt=""
-          aria-hidden="true"
-          width={374}
-          height={156}
-          className="mx-auto block h-auto w-full select-none opacity-[0.1]"
-        />
-      </div>
-      <p className="m-0 border-t border-[#EAE6DF]/10 px-[var(--pad)] py-6 text-center text-[12px] text-bone/55">
-        © 2026 Niro Studio · Costa Rica
+      <p className="relative m-0 px-[var(--pad)] pb-8 pt-2 text-center text-[12px] tracking-[0.04em] text-bone/70 md:text-right md:[padding-right:max(var(--pad),calc((100vw-1280px)/2+var(--pad)))]">
+        © 2026 Niro Studio · Costa Rica · Coast · Mountain · City
       </p>
+      <FooterScape />
     </footer>
   );
 }
