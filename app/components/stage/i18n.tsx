@@ -19,7 +19,6 @@ export const EN_UI = {
   scrollHint: "Scroll or use ↑ ↓",
   swipeHint: "Swipe up",
   readMore: "Read more →",
-  fundedShort: "Funded by SDF",
   close: "Close",
   newTab: "(opens in a new tab)",
   problem: "The problem",

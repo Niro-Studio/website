@@ -14,7 +14,6 @@ export const ES_UI: UI = {
   scrollHint: "Desplázate o usa ↑ ↓",
   swipeHint: "Desliza hacia arriba",
   readMore: "Ver más →",
-  fundedShort: "Financiado por SDF",
   close: "Cerrar",
   newTab: "(se abre en una pestaña nueva)",
   problem: "El problema",
@@ -67,7 +66,7 @@ type ProjectEs = {
 export const ES_PROJECTS: Record<string, ProjectEs> = {
   samehere: {
     tagline: "Dinero compartido. Decisiones compartidas.",
-    badge: "Financiado por la Stellar Development Foundation (SDF)",
+    badge: "Instaward de $5k de la Stellar Development Foundation (SDF)",
     summary:
       "samehere es una tesorería compartida para equipos y comunidades. El dinero vive en un contrato inteligente Soroban en Stellar con una regla de aprobación, 2 de 3 por defecto, así que nadie lo controla solo. Cada gasto lleva su recibo y se paga en USDC directo desde el contrato.",
     problem:
@@ -81,7 +80,7 @@ export const ES_PROJECTS: Record<string, ProjectEs> = {
       { title: "Reporte público", text: "Una página opcional de solo lectura muestra totales, categorías, enlaces de transacciones y hashes de recibos. Nunca los archivos, nombres ni conceptos." },
     ],
     facts: [
-      { label: "Financiamiento", value: "Financiado por la Stellar Development Foundation (SDF)" },
+      { label: "Financiamiento", value: "Un Instaward de $5k de la Stellar Development Foundation (SDF)" },
       { label: "Red", value: "Stellar testnet, con USDC de prueba" },
       { label: "Contrato", value: "Soroban, escrito en Rust. Sin auditar." },
       { label: "Redes de seguridad", value: "Los administradores se pueden reemplazar por aprobación. El dueño tiene una recuperación de emergencia de 7 días que cualquier administrador puede cancelar." },

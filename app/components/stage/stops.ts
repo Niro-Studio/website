@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
     name: "samehere",
     tagline: "Shared money. Shared decisions.",
     logo: { src: "/brand/samehere-mark-bone.svg", w: 100, h: 87, withName: false },
-    badge: "Funded by the Stellar Development Foundation (SDF)",
+    badge: "$5k Instaward from the Stellar Development Foundation (SDF)",
     summary:
       "samehere is a shared treasury for teams and communities. The money sits in a Soroban smart contract on Stellar with an approval rule, 2 of 3 by default, so no one holds it alone. Every expense carries a receipt and is paid in USDC straight from the contract.",
     problem:
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     facts: [
-      { label: "Funding", value: "Funded by the Stellar Development Foundation (SDF)" },
+      { label: "Funding", value: "A $5k Instaward from the Stellar Development Foundation (SDF)" },
       { label: "Network", value: "Stellar testnet, with test USDC" },
       { label: "Contract", value: "Soroban, written in Rust. Unaudited." },
       { label: "Safety nets", value: "Admins can be replaced by approval. The owner has a 7 day emergency recovery that any admin can cancel." },

@@ -70,12 +70,6 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
                             <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-0.5 group-hover:text-bone">{ui.readMore}</span>
                           </span>
                           <span className="mt-1.5 block text-[14px] leading-[1.5] text-muted">{pr.tagline}</span>
-                          {pr.badge && (
-                            <span className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#EAE6DF]/20 px-2.5 py-0.5 text-[11.5px] text-bone">
-                              <span aria-hidden="true" className="h-[5px] w-[5px] rounded-full bg-accent" />
-                              {ui.fundedShort}
-                            </span>
-                          )}
                         </button>
                       </li>
                     );
