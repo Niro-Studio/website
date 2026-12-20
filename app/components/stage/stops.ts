@@ -9,9 +9,10 @@ export type Stop = {
 
 export const STOPS: Stop[] = [
   { id: "path", label: "Path", num: "01", tint: "#143A5C" },
-  { id: "work", label: "Work", num: "02", tint: "#183D30" },
-  { id: "advisory", label: "Advisory", num: "03", tint: "#9A422C" },
-  { id: "hello", label: "Say hello", num: "04", tint: "#262933" },
+  { id: "craft", label: "Craft", num: "02", tint: "#3A2F5C" },
+  { id: "work", label: "Work", num: "03", tint: "#183D30" },
+  { id: "team", label: "Team", num: "04", tint: "#9A422C" },
+  { id: "hello", label: "Say hello", num: "05", tint: "#262933" },
 ];
 
 export const LAST = STOPS.length - 1;
@@ -134,6 +135,8 @@ export type Panel = {
   eyebrow: string;
   title: { pre: string; em?: string; post?: string };
   body: string[];
+  /** Services listed in this panel. */
+  items?: { title: string; text: string }[];
   /** Ids of projects listed in this panel. */
   projects?: string[];
 };
@@ -148,18 +151,29 @@ export const PANELS: Panel[] = [
     ],
   },
   {
-    eyebrow: "02 · Selected work",
+    eyebrow: "02 · What we do",
+    title: { pre: "What we ", em: "do", post: "." },
+    body: [],
+    items: [
+      {
+        title: "Centralized systems",
+        text: "Web platforms, APIs and cloud infrastructure built to run for years.",
+      },
+      {
+        title: "Decentralized systems",
+        text: "Protocols, smart contracts and onchain products where custody and rules belong to the people using them.",
+      },
+      {
+        title: "Advisory",
+        text: "Architecture reviews, product direction and technical strategy for founding teams.",
+      },
+    ],
+  },
+  {
+    eyebrow: "03 · Selected work",
     title: { pre: "Two products, ", em: "built quietly", post: "." },
     body: [],
     projects: ["samehere", "waytern"],
-  },
-  {
-    eyebrow: "03 · Advisory & systems",
-    title: { pre: "Product, architecture, ", em: "systems", post: "." },
-    body: [
-      "Niro partners with founders on product design, architecture, and Web2 and Web3 builds.",
-      "From first sketch to production, we stay close to the work and keep the stack as simple as the product allows.",
-    ],
   },
 ];
 
@@ -168,6 +182,8 @@ export type TeamMember = {
   name: string;
   role: string;
   initials: string;
+  /** Short brief shown on the team card. */
+  brief: string;
   /** Profile links shown on the card. */
   links: { label: string; href: string }[];
   /** Landscape this founder represents. */
@@ -177,9 +193,9 @@ export type TeamMember = {
 };
 
 export const TEAM: TeamMember[] = [
-  { slug: "emilio-alfaro", name: "Emilio Alfaro", role: "Co-founder · Product & Design", place: "City", initials: "EA", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/emilio-alfaro/" }, { label: "X", href: "https://x.com/eml0aa" }] },
-  { slug: "sebastian-ceciliano", name: "Sebastián Ceciliano", role: "Co-founder", place: "Mountain", initials: "SC", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/cbiux/" }, { label: "X", href: "https://x.com/Cbiux_04" }] },
-  { slug: "tamara-ortega", name: "Tamara Ortega", role: "Co-founder", place: "Coast", initials: "TO", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/tamara-ortega-80a0a2372/" }, { label: "X", href: "https://x.com/tamaraortegav" }] },
+  { slug: "emilio-alfaro", name: "Emilio Alfaro", role: "Co-founder · Product & Design", place: "City", initials: "EA", brief: "Leads product and design at Niro. An IT Management student who ships Stellar products and organizes builder communities across Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/emilio-alfaro/" }, { label: "X", href: "https://x.com/eml0aa" }] },
+  { slug: "sebastian-ceciliano", name: "Sebastián Ceciliano", role: "Co-founder", place: "Mountain", initials: "SC", brief: "A builder and community leader working across AI and Web3. Founder of ZEEK, a hub that connects Costa Rican builders with global opportunities.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/cbiux/" }, { label: "X", href: "https://x.com/Cbiux_04" }] },
+  { slug: "tamara-ortega", name: "Tamara Ortega", role: "Co-founder", place: "Coast", initials: "TO", brief: "Co-founder of BeEnergy, a Stellar solution that turns solar energy into verifiable certificates. Runs operations for builder programs and hackathons in Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/tamara-ortega-80a0a2372/" }, { label: "X", href: "https://x.com/tamaraortegav" }] },
 ];
 
 export const EMAIL = "hello@nirostudio.dev";

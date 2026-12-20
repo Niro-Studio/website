@@ -7,6 +7,7 @@ import HelloScene from "./HelloScene";
 import { Hint, IndexNav, MobileSwitcher, TopBar } from "./Hud";
 import Panels from "./Panels";
 import ProjectModal from "./ProjectModal";
+import TeamScene from "./TeamScene";
 import { cssBg, mixPalette, type RGB } from "./palette";
 import { LAST, PROJECTS, type TeamMember } from "./stops";
 import { useReducedMotion } from "./useReducedMotion";
@@ -158,6 +159,7 @@ export default function Stage({ team }: { team: TeamMember[] }) {
   }, [go]);
 
   const isHello = index === LAST;
+  const isTeam = index === LAST - 1;
 
   return (
     <>
@@ -182,7 +184,8 @@ export default function Stage({ team }: { team: TeamMember[] }) {
       <IndexNav index={index} onGo={go} />
       <MobileSwitcher index={index} onGo={go} />
       <Panels index={index} onOpen={openProject} />
-      <HelloScene active={isHello} team={team} />
+      <TeamScene active={isTeam} team={team} />
+      <HelloScene active={isHello} />
       <Hint visible={!navigated} />
     </div>
     <ProjectModal project={PROJECTS.find((p) => p.id === projectId) ?? null} onClose={() => openProject(null)} />

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { EMAIL, type TeamMember } from "./stops";
+import { EMAIL } from "./stops";
 
 const GLASS = "backdrop-blur-md bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] border border-[#EAE6DF]/15 rounded-2xl";
 
@@ -110,51 +110,8 @@ function HelloCard() {
   );
 }
 
-function Avatar({ m }: { m: TeamMember }) {
-  return (
-    <div className="relative grid h-11 w-11 flex-none place-items-center overflow-hidden rounded-full border border-[#EAE6DF]/20 bg-[#EAE6DF]/10 text-[14px] font-normal tracking-[0.04em] text-bone">
-      {m.photo ? (
-        <Image src={m.photo} alt={`Portrait of ${m.name}`} fill sizes="44px" className="object-cover grayscale" />
-      ) : (
-        <span aria-hidden="true">{m.initials}</span>
-      )}
-    </div>
-  );
-}
-
-function TeamCard({ m, active, i }: { m: TeamMember; active: boolean; i: number }) {
-  return (
-    <div
-      className={`${GLASS} flex items-center gap-3 px-3.5 py-3 transition-[opacity,transform,border-color] duration-700 ease-slow ${active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
-      style={{ transitionDelay: active ? `${450 + i * 110}ms` : "0ms" }}
-    >
-      <Avatar m={m} />
-      <span className="min-w-0">
-        <span className="block truncate text-[15px] font-normal leading-tight text-bone">{m.name}</span>
-        <span className="mt-0.5 block text-[12.5px] leading-tight text-muted">
-          {m.role} · {m.place}
-        </span>
-        <span className="mt-1.5 flex gap-3 text-[12px] leading-none">
-          {m.links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${m.name} on ${l.label} (opens in a new tab)`}
-              className="border-b border-[#EAE6DF]/30 pb-0.5 text-bone transition-colors duration-500 hover:border-accent"
-            >
-              {l.label} <span aria-hidden="true" className="text-muted">↗</span>
-            </a>
-          ))}
-        </span>
-      </span>
-    </div>
-  );
-}
-
 /** The final grounded scene: hello card on the left, team stack on the right, footer mark below. */
-export default function HelloScene({ active, team }: { active: boolean; team: TeamMember[] }) {
+export default function HelloScene({ active }: { active: boolean }) {
   return (
     <div
       inert={!active}
@@ -164,15 +121,10 @@ export default function HelloScene({ active, team }: { active: boolean; team: Te
       style={{ transition: `visibility 0s linear ${active ? "0s" : "0.8s"}` }}
     >
       <div
-        className={`transition-[opacity,transform] duration-700 ease-slow lg:pointer-events-auto lg:absolute lg:bottom-[clamp(96px,15vh,150px)] lg:left-[clamp(284px,24vw,360px)] lg:w-[min(440px,34vw)] ${active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+        className={`transition-[opacity,transform] duration-700 ease-slow lg:pointer-events-auto lg:absolute lg:bottom-[clamp(96px,15vh,150px)] lg:left-1/2 lg:w-[min(520px,40vw)] lg:-translate-x-1/2 ${active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
         style={{ transitionDelay: active ? "350ms" : "0ms" }}
       >
         <HelloCard />
-      </div>
-      <div className="flex flex-col gap-2.5 lg:pointer-events-auto lg:absolute lg:bottom-[clamp(96px,15vh,150px)] lg:right-[var(--pad)] lg:w-[min(330px,26vw)]">
-        {team.map((m, i) => (
-          <TeamCard key={m.slug} m={m} active={active} i={i} />
-        ))}
       </div>
       <div
         className={`flex flex-col items-center gap-1.5 pb-2 text-center transition-opacity duration-1000 lg:absolute lg:inset-x-0 lg:bottom-6 lg:pb-0 ${active ? "opacity-100" : "opacity-0"}`}

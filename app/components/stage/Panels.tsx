@@ -37,6 +37,16 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
                   ))}
                 </div>
               )}
+              {p.items && (
+                <ul className="m-0 mt-4 flex list-none flex-col gap-3.5 p-0">
+                  {p.items.map((it) => (
+                    <li key={it.title} className="border-l border-[#EAE6DF]/25 pl-4">
+                      <span className="block text-[17px] font-normal text-bone">{it.title}</span>
+                      <span className="mt-0.5 block max-w-[42ch] text-[14.5px] leading-[1.55] text-muted">{it.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {p.projects && (
                 <ul className="m-0 mt-4 flex list-none flex-col gap-2.5 p-0">
                   {p.projects.map((id) => {

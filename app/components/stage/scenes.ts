@@ -1,12 +1,12 @@
 /**
  * Flat 2D side-view landscapes painted into a low-resolution palette-index buffer,
  * using ordered (Bayer) dither so every layer reads like a riso print.
- * 0 coast, 1 mountain, 2 city, 3 final horizon. One ribbon (the path) rides all of them.
+ * 0 coast, 1 hills, 2 mountain, 3 city, 4 final horizon. One ribbon (the path) rides all of them.
  */
 import { ACCENT, BG, BONE, DEEP, MID } from "./palette";
 
 export type Grid = { gw: number; gh: number; sh: number; buf: Uint8Array; t: number; cam: number; px: number };
-export const SCENE_COUNT = 4;
+export const SCENE_COUNT = 5;
 
 const sat = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -68,11 +68,12 @@ export function groundTop(k: number, x: number, g: Grid) {
   const { gw, sh } = g;
   const X = x + sft(g, 1);
   if (k === 0) return sh * 0.84 + sh * 0.022 * Math.sin(X * 0.011 + 1) + sh * 0.01 * Math.sin(X * 0.027);
-  if (k === 1)
+  if (k === 1) return sh * 0.82 + sh * 0.025 * Math.sin(X * 0.012 + 2) + sh * 0.012 * Math.sin(X * 0.031);
+  if (k === 2)
     return (
       sh * (0.8 - 0.15 * smooth(sat(x / (gw * 0.9)))) + sh * 0.016 * Math.sin(X * 0.02 + 2) + sh * 0.008 * Math.sin(X * 0.055)
     );
-  if (k === 2) return sh * 0.8;
+  if (k === 3) return sh * 0.8;
   return sh * 0.9;
 }
 
@@ -180,7 +181,7 @@ function mountain(g: Grid) {
     const style = [null, [ACCENT, MID, 0.55, 0.3], [ACCENT, DEEP, 0.4, 0.2], [DEEP, DEEP, 1, 1]][i] as number[];
     for (let x = 0; x < gw; x++) {
       const X = x + X0;
-      const top = i === 3 ? groundTop(1, x, g) : sh * (0.5 + 0.085 * i) - sh * 0.07 * ridge(X, i * 1.7 + 0.4);
+      const top = i === 3 ? groundTop(2, x, g) : sh * (0.5 + 0.085 * i) - sh * 0.07 * ridge(X, i * 1.7 + 0.4);
       fill(g, x, top, sh, style[0], style[1], style[2], style[3], sh * 0.3);
       if (i < 3) {
         fill(g, x, top, top + 1.5, BONE, -1, 0.5, 0.5, 1);
@@ -290,7 +291,52 @@ function horizon(g: Grid) {
   }
 }
 
-const FNS = [coast, mountain, city, horizon];
+function hills(g: Grid) {
+  const { gw, sh, t } = g;
+  const hz = Math.floor(sh * 0.7);
+  for (let x = 0; x < gw; x++) fill(g, x, 0, hz, MID, BG, 0, 0.6, hz);
+
+  // low rose sun
+  const sx = gw * 0.72 - sft(g, 0.1);
+  const sy = sh * 0.36;
+  const sr = sh * 0.1;
+  for (let y = Math.floor(sy - sr * 2); y <= Math.ceil(sy + sr * 2); y++)
+    for (let x = Math.floor(sx - sr * 2); x <= Math.ceil(sx + sr * 2); x++) {
+      const d = Math.hypot(x - sx, y - sy) / sr;
+      if (d < 1) put(g, x, y, 1 - 0.45 * ((y - (sy - sr)) / (2 * sr)) > dot3(x, y) ? ACCENT : BONE);
+      else if (d < 2 && 0.35 * (1 - (d - 1)) > th(x, y)) put(g, x, y, ACCENT);
+    }
+  // a few birds
+  for (const [bx, by] of [[0.58, 0.2], [0.63, 0.16], [0.52, 0.25]] as const) {
+    const x0 = Math.round(gw * bx - sft(g, 0.2));
+    const y0 = Math.round(sh * by + Math.sin(t * 0.9 + bx * 9) * 1.5);
+    for (let k = 0; k < 4; k++) {
+      put(g, x0 - k, y0 + (k >> 1), BONE);
+      put(g, x0 + 4 + k, y0 + (k >> 1), BONE);
+    }
+  }
+
+  // rolling terraced fields, far to near, with contour rows
+  for (let i = 0; i < 3; i++) {
+    const X0 = sft(g, 0.5 + 0.3 * i);
+    const style = [[ACCENT, MID, 0.45], [MID, BG, 0.7], [DEEP, BG, 0.75]][i];
+    for (let x = 0; x < gw; x++) {
+      const X = x + X0;
+      const top = sh * (0.5 + 0.1 * i) - sh * 0.08 * (Math.sin(X * 0.009 + i * 1.7) * 0.6 + Math.sin(X * 0.021 + i) * 0.3);
+      fill(g, x, top, sh, style[0], style[1], style[2], style[2], 1);
+      fill(g, x, top, top + 1.5, BONE, -1, 0.55, 0.55, 1);
+      const y0 = Math.ceil(top);
+      for (let y = y0 + 6; y < sh; y += 7 + i * 2) if (0.4 > th(x, y)) put(g, x, y, BONE);
+    }
+  }
+  for (let x = 0; x < gw; x++) {
+    const y = groundTop(1, x, g);
+    fill(g, x, y, sh, DEEP, DEEP, 1, 1, 1);
+    fill(g, x, y, y + 5, ACCENT, -1, 0.7, 0.1, 5);
+  }
+}
+
+const FNS = [coast, hills, mountain, city, horizon];
 export const paintScene = (k: number, g: Grid) => {
   g.buf.fill(BG);
   FNS[k](g);
@@ -301,7 +347,7 @@ export function ribbon(g: Grid, cam: number) {
   const { gw, t } = g;
   const i = Math.min(SCENE_COUNT - 2, Math.floor(cam));
   const f = smooth(sat(cam - i));
-  const fin = smooth(sat(cam - 2));
+  const fin = smooth(sat(cam - 3));
   const xT = Math.floor(gw * 0.34);
   let yT = 0;
   for (let x = 0; x < gw; x++) {
