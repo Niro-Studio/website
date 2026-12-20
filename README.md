@@ -1,27 +1,25 @@
-# Niro Studio website
+# Niro Studio
 
-Landing page for [Niro Studio](https://nirostudio.dev): Next.js (App Router), TypeScript and Tailwind CSS.
+Interactive single-viewport "stage" site for Niro Studio. Next.js (App Router), TypeScript, Tailwind CSS v4.
+
+## Structure
+
+- `app/page.tsx` renders the `Stage` and detects optional team photos.
+- `app/components/stage/` holds the experience: `Stage` (camera + input), `DotField` (halftone canvas), `emblems` (per-stop shapes), `Hud`, `Panels`, `HelloScene`, `Seam`, `stops` (all copy), `audio`.
+- Navigate with wheel, swipe, the left index, or the arrow keys. Reduced motion is respected.
+
+## Team photos
+
+Drop square photos in `public/team/` named `emilio-alfaro.jpg`, `sebastian-ceciliano.jpg`, `tamara-ortega.jpg` (`.png` and `.webp` also work). Without a file, a typographic initials avatar is shown.
+
+## Environment
+
+- `NEXT_PUBLIC_SITE_URL` (optional): canonical URL for metadata. Defaults to `https://nirostudio.dev`.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run lint
+npm run dev
+npm run build
 ```
-
-## Structure
-
-- `app/page.tsx` composes the four sections: hero, approach, selected work, footer.
-- `app/components/` holds one component per section. `Hero` (photo parallax), `Statement` (scroll-lit text), `Header` (scrim on scroll) and `Reveal` are client components; the rest render on the server.
-- `app/globals.css` defines the theme tokens (`ink`, `bone`, `stone`, `muted`, `accent`) and the few styles Tailwind utilities do not cover.
-- `public/` has the brand assets: wordmark, favicon, hero photograph and the Open Graph image.
-
-## Configuration
-
-- `NEXT_PUBLIC_SITE_URL` (optional) sets the base URL used for metadata and Open Graph. Defaults to `https://nirostudio.dev`.
-
-## Deploy
-
-Import the repository in Vercel. No extra configuration is needed.
