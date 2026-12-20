@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { LAST, STOPS } from "./stops";
 
-const GLASS = "backdrop-blur-md bg-[#0B0B0C]/65 border border-[#EAE6DF]/15";
+const GLASS = "backdrop-blur-md bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] border border-[#EAE6DF]/15";
 
 export function TopBar({
   index,
@@ -75,7 +75,8 @@ export function IndexNav({ index, onGo }: { index: number; onGo: (i: number) => 
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-10 -inset-y-12 -z-10 [background:radial-gradient(closest-side,rgba(11,11,12,.6),transparent)]"
+        className="pointer-events-none absolute -inset-x-10 -inset-y-12 -z-10"
+        style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--bg) 70%, transparent), transparent)" }}
       />
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {STOPS.map((s, i) => {

@@ -8,10 +8,10 @@ export type Stop = {
 };
 
 export const STOPS: Stop[] = [
-  { id: "path", label: "Path", num: "01", tint: "#10171A" },
-  { id: "work", label: "Work", num: "02", tint: "#101612" },
-  { id: "advisory", label: "Advisory", num: "03", tint: "#111114" },
-  { id: "hello", label: "Say hello", num: "04", tint: "#0B0B0C" },
+  { id: "path", label: "Path", num: "01", tint: "#143A5C" },
+  { id: "work", label: "Work", num: "02", tint: "#183D30" },
+  { id: "advisory", label: "Advisory", num: "03", tint: "#9A422C" },
+  { id: "hello", label: "Say hello", num: "04", tint: "#262933" },
 ];
 
 export const LAST = STOPS.length - 1;

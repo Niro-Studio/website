@@ -6,7 +6,8 @@ import DotField from "./DotField";
 import HelloScene from "./HelloScene";
 import { Hint, IndexNav, MobileSwitcher, TopBar } from "./Hud";
 import Panels from "./Panels";
-import { LAST, STOPS, type TeamMember } from "./stops";
+import { cssBg, mixPalette, type RGB } from "./palette";
+import { LAST, type TeamMember } from "./stops";
 import { useReducedMotion } from "./useReducedMotion";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -19,6 +20,7 @@ export default function Stage({ team }: { team: TeamMember[] }) {
   const reduce = useReducedMotion();
   const ambient = useAmbient();
   const { chime } = ambient;
+  const stageRef = useRef<HTMLDivElement>(null);
   const camRef = useRef(0);
   const indexRef = useRef(0);
   const kickRef = useRef<() => void>(() => {});
@@ -41,6 +43,8 @@ export default function Stage({ team }: { team: TeamMember[] }) {
 
   /* Camera: ease the float position toward the current stop. */
   useEffect(() => {
+    const el = stageRef.current;
+    const pal: RGB[] = [];
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
@@ -55,6 +59,8 @@ export default function Stage({ team }: { team: TeamMember[] }) {
         camRef.current += diff * (1 - Math.exp(-dt * 3.4));
         raf = requestAnimationFrame(tick);
       }
+      mixPalette(camRef.current, pal);
+      el?.style.setProperty("--bg", cssBg(pal[0]));
     };
     kickRef.current = () => {
       if (!raf) {
@@ -143,24 +149,11 @@ export default function Stage({ team }: { team: TeamMember[] }) {
 
   return (
     <div
-      className="fixed inset-0 touch-none overflow-hidden bg-ink"
-     
+      ref={stageRef}
+      className="fixed inset-0 touch-none overflow-hidden"
+      style={{ background: "var(--bg)" }}
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 transition-[background-color] duration-[1600ms] ease-in-out"
-        style={{ backgroundColor: STOPS[index].tint }}
-      />
       <DotField camRef={camRef} index={index} reduce={reduce} />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_90%_at_50%_45%,transparent_55%,rgba(11,11,12,.6)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[34%] lg:block [background:linear-gradient(to_right,rgba(11,11,12,.55),transparent)]"
-      />
-
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] lg:hidden [background:linear-gradient(to_top,rgba(11,11,12,.88),transparent)]"

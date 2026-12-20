@@ -6,7 +6,8 @@ export default function Panels({ index }: { index: number }) {
     <div className="pointer-events-none absolute inset-x-5 bottom-[84px] z-10 lg:inset-x-auto lg:right-[var(--pad)] lg:bottom-[clamp(40px,8vh,84px)] lg:w-[min(430px,32vw)] lg:min-w-[340px]">
       <div
         aria-hidden="true"
-        className="absolute -inset-x-14 -inset-y-16 -z-10 [background:radial-gradient(closest-side,rgba(11,11,12,.92),rgba(11,11,12,.7)_60%,transparent)]"
+        className="absolute -inset-x-14 -inset-y-16 -z-10"
+        style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--bg) 92%, transparent), color-mix(in srgb, var(--bg) 70%, transparent) 60%, transparent)" }}
       />
       <div className="grid" aria-live="polite">
         {PANELS.map((p, i) => {
@@ -43,7 +44,7 @@ export default function Panels({ index }: { index: number }) {
                         href={w.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block rounded-2xl border border-[#EAE6DF]/15 bg-[#0B0B0C]/55 px-4 py-3.5 backdrop-blur-md transition-colors duration-500 hover:border-[#EAE6DF]/40"
+                        className="group block rounded-2xl border border-[#EAE6DF]/15 bg-[color-mix(in_srgb,var(--bg)_62%,transparent)] px-4 py-3.5 backdrop-blur-md transition-colors duration-500 hover:border-[#EAE6DF]/40"
                       >
                         <span className="flex items-baseline justify-between gap-3">
                           <span className="text-[19px] font-light tracking-[-0.01em] text-bone">{w.name}</span>
