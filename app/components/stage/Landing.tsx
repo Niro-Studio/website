@@ -45,13 +45,7 @@ function Member({ m }: { m: TeamMember }) {
         )}
       </div>
       <h3 className="m-0 mt-6 text-[22px] font-light leading-tight tracking-[-0.01em] text-bone">{m.name}</h3>
-      <p className="m-0 mt-1.5 flex items-center gap-2.5 text-[13px] text-bone/60">
-        {m.role}
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE6DF]/15 px-2.5 py-0.5 text-[11.5px] text-bone/70">
-          <span aria-hidden="true" className="h-[5px] w-[5px] rounded-full bg-accent" />
-          {m.place}
-        </span>
-      </p>
+      <p className="m-0 mt-1.5 text-[13px] text-bone/60">{m.role}</p>
       <p className="m-0 mt-5 max-w-[38ch] text-[15px] leading-[1.65] text-bone/80">{m.brief}</p>
       <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
         {contacts.map((c) => (
