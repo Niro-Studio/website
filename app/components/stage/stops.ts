@@ -193,7 +193,7 @@ export type TeamMember = {
 };
 
 export const TEAM: TeamMember[] = [
-  { slug: "emilio-alfaro", name: "Emilio Alfaro", role: "Co-founder · Product & Design", place: "City", initials: "EA", brief: "Leads product and design at Niro. An IT Management student who ships Stellar products and organizes builder communities across Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/emilio-alfaro/" }, { label: "X", href: "https://x.com/eml0aa" }] },
+  { slug: "emilio-alfaro", name: "Emilio Alfaro", role: "Co-founder", place: "City", initials: "EA", brief: "Leads product and design at Niro. An IT Management student who ships Stellar products and organizes builder communities across Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/emilio-alfaro/" }, { label: "X", href: "https://x.com/eml0aa" }] },
   { slug: "sebastian-ceciliano", name: "Sebastián Ceciliano", role: "Co-founder", place: "Mountain", initials: "SC", brief: "A builder and community leader working across AI and Web3. Founder of ZEEK, a hub that connects Costa Rican builders with global opportunities.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/cbiux/" }, { label: "X", href: "https://x.com/Cbiux_04" }] },
   { slug: "tamara-ortega", name: "Tamara Ortega", role: "Co-founder", place: "Coast", initials: "TO", brief: "Co-founder of BeEnergy, a Stellar solution that turns solar energy into verifiable certificates. Runs operations for builder programs and hackathons in Costa Rica.", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/tamara-ortega-80a0a2372/" }, { label: "X", href: "https://x.com/tamaraortegav" }] },
 ];
