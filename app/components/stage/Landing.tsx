@@ -62,24 +62,17 @@ function SayHello({ team }: { team: TeamMember[] }) {
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <section aria-labelledby="hello-title" className="mx-auto w-full max-w-5xl px-[var(--pad)] pb-[clamp(72px,12vh,140px)]">
+    <section aria-labelledby="hello-title" className="mx-auto w-full max-w-[1240px] px-[var(--pad)] pb-[clamp(72px,12vh,140px)]">
       <div className="relative overflow-hidden rounded-3xl border border-[#EAE6DF]/12 bg-[#111113]">
         <HelloArt />
-        <div className="relative z-10 flex flex-col items-start p-8 md:p-14 md:pr-[38%]">
-          <p className="m-0 inline-flex items-center gap-2.5 rounded-full border border-[#EAE6DF]/15 px-3.5 py-1.5 text-[13px] text-[#EAE6DF]/80">
-            <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            Open to select projects
-          </p>
-          <h2 id="hello-title" className="m-0 mt-7 text-[clamp(34px,5vw,64px)] font-light leading-[1.04] tracking-[-0.03em] text-bone">
-            Let’s build something <em className="text-[1.06em]">worth keeping.</em>
+        <div className="relative z-10 flex flex-col items-start p-7 md:px-14 md:py-10 md:pr-[40%]">
+          <h2 id="hello-title" className="m-0 text-[clamp(30px,4vw,54px)] font-light leading-[1.04] tracking-[-0.03em] text-bone">
+            Let’s build something <em className="block text-[1.06em]">worth keeping.</em>
           </h2>
-          <p className="m-0 mt-5 max-w-[40ch] text-[16px] leading-[1.6] text-[#9A968E]">
+          <p className="m-0 mt-4 max-w-[44ch] text-[16px] leading-[1.55] text-[#9A968E]">
             Write directly to the three of us. No account managers, no forms.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${EMAIL}`}
               className="rounded-full bg-[#EAE6DF] px-6 py-3.5 text-[15px] font-medium text-[#0B0B0C] transition-colors duration-500 hover:bg-white"
@@ -95,7 +88,7 @@ function SayHello({ team }: { team: TeamMember[] }) {
               <span role="status" aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span>
             </button>
           </div>
-          <div className="mt-10 flex items-center gap-3">
+          <div className="mt-6 flex items-center gap-3">
             <ul className="m-0 flex list-none -space-x-2 p-0" aria-hidden="true">
               {team.map((m) => (
                 <li key={m.slug} className="relative h-7 w-7 overflow-hidden rounded-full ring-2 ring-[#111113]">
