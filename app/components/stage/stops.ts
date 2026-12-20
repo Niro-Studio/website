@@ -159,9 +159,9 @@ export const PANELS: Panel[] = [
     title: { pre: "What we ", em: "do", post: "." },
     body: [],
     items: [
-      { title: "Products", text: "Web apps, interfaces, and backend systems built from zero to launch." },
-      { title: "Onchain", text: "Smart contracts, wallets, and Stellar-native tools people actually use." },
-      { title: "Advisory", text: "Product direction, design systems, and technical strategy for founding teams." },
+      { title: "Products", text: "End-to-end web apps, interfaces, and backend systems designed and engineered from first sketch to production." },
+      { title: "Onchain", text: "Smart contracts, multisig flows, escrows, and Stellar-native products built for everyday people, not just crypto natives." },
+      { title: "Advisory", text: "Hands-on product direction, UX architecture, and technical strategy for founding teams shipping under real deadlines." },
     ],
   },
 ];
