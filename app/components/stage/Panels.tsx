@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowRight } from "./Icons";
 import { useContent, useLang } from "./i18n";
 
 /** Bottom-right narrative panel. All panels are stacked; the active one fades in. */
@@ -6,13 +7,13 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
   const { panels: PANELS, projects: PROJECTS } = useContent();
   const { ui } = useLang();
   return (
-    <div className="pointer-events-none absolute inset-x-5 bottom-[84px] z-10 lg:inset-x-auto lg:right-[var(--pad)] lg:bottom-[clamp(40px,8vh,84px)] lg:w-[min(430px,32vw)] lg:min-w-[340px]">
+    <div className="pointer-events-none absolute inset-x-5 bottom-[56px] top-[calc(min(50svh,100svh-400px)+8px)] z-10 flex flex-col justify-center lg:top-auto lg:block lg:inset-x-auto lg:right-[var(--pad)] lg:bottom-[clamp(40px,8vh,84px)] lg:w-[min(430px,32vw)] lg:min-w-[340px]">
       <div
         aria-hidden="true"
         className="absolute -inset-x-14 -inset-y-16 -z-10"
         style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--bg) 92%, transparent), color-mix(in srgb, var(--bg) 70%, transparent) 60%, transparent)" }}
       />
-      <div className="grid" aria-live="polite">
+      <div className="grid items-center lg:items-start" aria-live="polite">
         {PANELS.map((p, i) => {
           const active = i === index;
           return (
@@ -40,11 +41,11 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
                 </div>
               )}
               {p.items && (
-                <ul className="m-0 mt-4 flex list-none flex-col gap-3.5 p-0">
+                <ul className="m-0 mt-4 flex list-none flex-col gap-2.5 p-0 lg:gap-3.5">
                   {p.items.map((it) => (
                     <li key={it.title} className="border-l border-[#EAE6DF]/25 pl-4">
-                      <span className="block text-[17px] font-normal text-bone">{it.title}</span>
-                      <span className="mt-0.5 block max-w-[42ch] text-[14.5px] leading-[1.55] text-muted">{it.text}</span>
+                      <span className="block text-[16px] font-normal text-bone lg:text-[17px]">{it.title}</span>
+                      <span className="mt-0.5 block max-w-[42ch] text-[13.5px] leading-[1.5] text-muted lg:text-[14.5px] lg:leading-[1.55]">{it.text}</span>
                     </li>
                   ))}
                 </ul>
@@ -67,7 +68,7 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
                               {!pr.logo.withName && <span className="text-[20px] font-light tracking-[-0.01em] text-bone">{pr.name}</span>}
                               {pr.logo.withName && <span className="sr-only">{pr.name}</span>}
                             </span>
-                            <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-0.5 group-hover:text-bone">{ui.readMore}</span>
+                            <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-0.5 group-hover:text-bone">{ui.readMore} <ArrowRight size={12} className="align-[-0.12em]" /></span>
                           </span>
                           <span className="mt-1.5 block text-[14px] leading-[1.5] text-muted">{pr.tagline}</span>
                         </button>

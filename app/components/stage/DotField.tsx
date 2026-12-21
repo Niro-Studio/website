@@ -74,8 +74,8 @@ export default function DotField({
       gw = Math.ceil(W / CELL);
       gh = Math.ceil(H / CELL);
       const desktop = W >= 1024;
-      // on phones the scene only fills the band above the (bottom anchored) narrative panel
-      sh = desktop ? gh : Math.floor(Math.max(gh * 0.25, Math.min(gh * 0.42, (H - 84 - 400) / CELL)));
+      // on phones the canvas is a band below the header, so the scene fills it entirely
+      sh = gh;
       off.width = gw;
       off.height = gh;
       img = octx.createImageData(gw, gh);
@@ -111,8 +111,8 @@ export default function DotField({
             const dr = Math.hypot((px - cx) / (pw / 2 + 210), (py - H * 0.74) / (H * 0.4));
             mR[y * gw + x] = smooth(sat((1.2 - dr) / 0.8));
           } else {
-            const dr = rectDist(px, py, 0, sh * CELL * 0.95, W, H);
-            mR[y * gw + x] = smooth(sat(1 - dr / 40));
+            const dr = rectDist(px, py, 0, H * 0.88, W, H);
+            mR[y * gw + x] = smooth(sat(1 - dr / (H * 0.12)));
           }
         }
     };
@@ -190,7 +190,9 @@ export default function DotField({
       frame((now - t0) / 1000 + 3);
     };
 
-    const aim = (x: number, y: number) => {
+    const aim = (cx: number, cy: number) => {
+      const x = cx;
+      const y = cy - canvas.getBoundingClientRect().top;
       if (ptr.act < 0.01) {
         ptr.x = x;
         ptr.y = y;
@@ -234,5 +236,5 @@ export default function DotField({
     if (reduce) drawRef.current?.();
   }, [index, reduce]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full [image-rendering:pixelated]" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-x-0 top-[68px] h-[calc(min(50svh,100svh-400px)-68px)] w-full [image-rendering:pixelated] lg:inset-0 lg:h-full" />;
 }

@@ -1,15 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowDown } from "./Icons";
 import { useLang } from "./i18n";
 import { STOPS } from "./stops";
 
 const GLASS = "backdrop-blur-md bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] border border-[#EAE6DF]/15";
 
-export function LangToggle({ className = "" }: { className?: string }) {
+export function LangToggle({ className = "flex" }: { className?: string }) {
   const { lang, setLang, ui } = useLang();
   return (
-    <div role="group" aria-label={ui.langLabel} className={`${GLASS} flex h-10 items-center rounded-full px-1 text-[12.5px] tracking-[0.06em] ${className}`}>
+    <div role="group" aria-label={ui.langLabel} className={`${GLASS} h-10 items-center rounded-full px-1 text-[12.5px] tracking-[0.06em] ${className}`}>
       {(["en", "es"] as const).map((l) => (
         <button
           key={l}
@@ -56,7 +57,7 @@ export function TopBar({
         />
       </button>
       <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
-        <LangToggle />
+        <LangToggle className="hidden md:flex" />
         <button
           type="button"
           onClick={onSound}
@@ -175,7 +176,7 @@ export function Hint({ visible }: { visible: boolean }) {
       aria-hidden={!visible}
       className={`pointer-events-none absolute inset-x-0 bottom-9 z-10 m-0 flex items-center justify-center gap-2 text-[12px] tracking-[0.08em] text-muted transition-opacity duration-1000 lg:bottom-7 ${visible ? "opacity-100" : "opacity-0"}`}
     >
-      <span className="hint-arrow inline-block animate-[hint-bob_2.4s_ease-in-out_infinite]" aria-hidden="true">↓</span>
+      <span className="hint-arrow inline-block animate-[hint-bob_2.4s_ease-in-out_infinite]"><ArrowDown size={13} /></span>
       <span className="hidden lg:inline">{ui.scrollHint}</span>
       <span className="lg:hidden">{ui.swipeHint}</span>
     </p>

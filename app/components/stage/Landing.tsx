@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import HelloArt from "./HelloArt";
 import { LangToggle } from "./Hud";
+import { ArrowUp, ArrowUpRight, Check } from "./Icons";
 import { useContent, useLang } from "./i18n";
 import { EMAIL, PROJECTS, type TeamMember } from "./stops";
 
@@ -50,7 +51,7 @@ function Member({ m }: { m: TeamMember }) {
               aria-label={`${m.name}: ${c.label}`}
               className={LINK}
             >
-              {c.label} <span aria-hidden="true">↗</span>
+              {c.label} <ArrowUpRight size={12} />
             </a>
           </li>
         ))}
@@ -89,7 +90,7 @@ function SayHello({ team }: { team: TeamMember[] }) {
               href={`mailto:${EMAIL}`}
               className="rounded-full bg-[#EAE6DF] px-6 py-3.5 text-[15px] font-medium text-[#0B0B0C] transition-colors duration-500 hover:bg-white"
             >
-              {EMAIL} <span aria-hidden="true">↗</span>
+              {EMAIL} <ArrowUpRight size={14} />
             </a>
             <button
               type="button"
@@ -97,7 +98,7 @@ function SayHello({ team }: { team: TeamMember[] }) {
               aria-label={`Copy email address ${EMAIL}`}
               className="cursor-pointer rounded-full border border-[#EAE6DF]/15 bg-transparent px-4 py-3.5 text-[14px] text-[#EAE6DF]/80 transition-colors duration-500 hover:border-[#EAE6DF]/40 hover:text-bone"
             >
-              <span role="status" aria-live="polite">{copied ? ui.copied : ui.copyEmail}</span>
+              <span role="status" aria-live="polite">{copied ? <><Check size={13} /> {ui.copied}</> : ui.copyEmail}</span>
             </button>
           </div>
           <div className="mt-6 flex items-center gap-3">
@@ -160,18 +161,18 @@ function Footer() {
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {work.map((w) => (
                 <a key={w.name} href={w.href} target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>
-                  {w.name} <span aria-hidden="true">↗</span>
+                  {w.name} <ArrowUpRight size={12} />
                 </a>
               ))}
               <a href="https://github.com/Niro-Studio" target="_blank" rel="noopener noreferrer" className={FOOT_LINK}>
-                GitHub <span aria-hidden="true">↗</span>
+                GitHub <ArrowUpRight size={12} />
               </a>
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className={`${FOOT_LINK} cursor-pointer border-0 bg-transparent p-0`}
               >
-                {ui.backTop}
+                {ui.backTop} <ArrowUp size={12} />
               </button>
             </nav>
             <div className="flex items-center gap-4">

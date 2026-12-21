@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { ArrowUpRight } from "./Icons";
 import { useLang } from "./i18n";
 import ProjectArt from "./ProjectArt";
 import type { Project } from "./stops";
@@ -89,7 +90,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[14px] transition-colors duration-500 ${i === 0 ? "border-[#EAE6DF] bg-[#EAE6DF] text-[#0B0B0C] hover:bg-transparent hover:text-bone" : "border-[#EAE6DF]/30 text-bone hover:border-[#EAE6DF]/70"}`}
                   >
-                    {l.label} <span aria-hidden="true">↗</span>
+                    {l.label} <ArrowUpRight size={13} />
                     <span className="sr-only">{ui.newTab}</span>
                   </a>
                 </li>
