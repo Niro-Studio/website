@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "./Icons";
 import { useLang } from "./i18n";
 import ProjectArt from "./ProjectArt";
+import VaultDemo from "./VaultDemo";
 import type { Project } from "./stops";
 
 /** Full write-up of a product: logo, explanation, how it works, facts and links. */
@@ -118,6 +119,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                 ))}
               </ol>
             </section>
+            {p.id === "samehere" && <VaultDemo />}
             <section>
               <h3 className="m-0 text-[11px] font-normal uppercase tracking-[0.16em] text-muted">{ui.glance}</h3>
               <dl className="m-0 mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-[150px_1fr]">

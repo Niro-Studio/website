@@ -60,7 +60,7 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
                           type="button"
                           onClick={() => onOpen(id)}
                           aria-haspopup="dialog"
-                          className="group block w-full rounded-2xl border border-[#EAE6DF]/20 bg-[color-mix(in_srgb,var(--bg)_62%,transparent)] px-4 py-3.5 text-left backdrop-blur-md transition-colors duration-500 hover:border-[#EAE6DF]/50"
+                          className="group block w-full rounded-2xl border border-[#EAE6DF]/20 bg-[color-mix(in_srgb,var(--bg)_62%,transparent)] px-4 py-3.5 text-left backdrop-blur-md transition-[transform,box-shadow,border-color] duration-300 [transition-timing-function:steps(5,end)] hover:-translate-x-1 hover:-translate-y-1 hover:border-accent hover:[box-shadow:5px_6px_0_var(--color-accent)] active:translate-x-0 active:translate-y-0 active:[box-shadow:1px_1px_0_var(--color-accent)] motion-reduce:transition-none motion-reduce:hover:transform-none"
                         >
                           <span className="flex items-center justify-between gap-3">
                             <span className="flex items-center gap-2.5">
@@ -68,7 +68,7 @@ export default function Panels({ index, onOpen }: { index: number; onOpen: (id: 
                               {!pr.logo.withName && <span className="text-[20px] font-light tracking-[-0.01em] text-bone">{pr.name}</span>}
                               {pr.logo.withName && <span className="sr-only">{pr.name}</span>}
                             </span>
-                            <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-0.5 group-hover:text-bone">{ui.readMore} <ArrowRight size={12} className="align-[-0.12em]" /></span>
+                            <span aria-hidden="true" className="text-[12px] tracking-[0.04em] text-muted transition-[transform,color] duration-500 group-hover:translate-x-1 group-hover:text-bone">{ui.readMore} <ArrowRight size={12} className="align-[-0.12em]" /></span>
                           </span>
                           <span className="mt-1.5 block text-[14px] leading-[1.5] text-muted">{pr.tagline}</span>
                         </button>

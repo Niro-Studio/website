@@ -5,7 +5,7 @@
  */
 import { ACCENT, BG, BONE, DEEP, MID } from "./palette";
 
-export type Grid = { gw: number; gh: number; sh: number; buf: Uint8Array; t: number; cam: number; px: number };
+export type Grid = { gw: number; gh: number; sh: number; buf: Uint8Array; t: number; cam: number; px: number; surge: number };
 export const SCENE_COUNT = 3;
 
 const sat = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -130,8 +130,13 @@ function coast(g: Grid) {
     const X0 = sft(g, 0.7 + 0.15 * i);
     for (let x = 0; x < gw; x++) {
       const X = x + X0;
+      // scrolling makes the sea surge: taller swells and a higher waterline
       const y =
-        hz + sh * (0.02 + 0.075 * i) + sh * 0.013 * Math.sin(X * 0.018 * (1 + i * 0.3) + t * (0.5 + 0.2 * i) + i * 2) + sh * 0.006 * Math.sin(X * 0.05 - t * 0.8);
+        hz +
+        sh * (0.02 + 0.075 * i) -
+        sh * 0.035 * g.surge * (i + 1) * 0.5 +
+        sh * 0.013 * (1 + 2.2 * g.surge) * Math.sin(X * 0.018 * (1 + i * 0.3) + t * (0.5 + 0.2 * i) + i * 2) +
+        sh * 0.006 * (1 + 1.5 * g.surge) * Math.sin(X * 0.05 - t * 0.8);
       const mid = i % 2 === 0;
       fill(g, x, y, sh, mid ? MID : DEEP, BG, mid ? 0.5 : 0.45, mid ? 0.75 : 0.85, sh * 0.12);
       const crest = 0.5 + 0.5 * Math.sin(X * 0.03 + i * 5 + t * 0.4);
@@ -146,6 +151,37 @@ function coast(g: Grid) {
   }
 }
 
+
+/** A small flock that glides across the highlands now and then, wings flapping in pixel frames. */
+function birds(g: Grid, t: number) {
+  const { gw, sh } = g;
+  const flock = [
+    { dx: 0, dy: 0, ph: 0 },
+    { dx: -9, dy: 4, ph: 1.7 },
+    { dx: -17, dy: -2, ph: 3.1 },
+  ];
+  const period = 22;
+  const u = (t % period) / period; // 0..1 across the sky, then quiet
+  const prog = u * 1.5 - 0.15;
+  if (prog < -0.05 || prog > 1.1) return;
+  const bx = prog * (gw + 40) - 20;
+  const by = sh * 0.2 + Math.sin(prog * 5) * sh * 0.03;
+  for (const b of flock) {
+    const x = Math.round(bx + b.dx);
+    const y = Math.round(by + b.dy + Math.sin(t * 1.3 + b.ph) * 1.2);
+    const up = Math.sin(t * 7 + b.ph) > 0;
+    // body + wings (2px thick), up or down
+    const wing = up ? -1 : 1;
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < 4; k++) {
+        const wy = y + (k < 2 ? 0 : wing) * (k - 1) * 0.9;
+        put(g, x + side * (k + 1), Math.round(wy), BONE);
+        put(g, x + side * (k + 1), Math.round(wy) + 1, BONE);
+      }
+    }
+    put(g, x, y, BONE); put(g, x, y + 1, BONE);
+  }
+}
 
 function mountain(g: Grid) {
   const { gw, sh, t } = g;
@@ -178,6 +214,7 @@ function mountain(g: Grid) {
         const m = 0.5 + 0.5 * Math.sin(X * 0.012 + t * 0.25 + i * 3);
         fill(g, x, top - sh * 0.015, top + sh * 0.05, BONE, -1, 0.05 + 0.4 * m, 0.0, sh * 0.065);
       }
+      if (i === 1 && x === 0) birds(g, t);
       if (i >= 2) {
         // pine silhouettes planted along the ridge
         const sp = i === 2 ? 11 : 15;
@@ -210,6 +247,8 @@ function city(g: Grid) {
       else if (d < 1.8 && 0.35 * (1 - (d - 1) / 0.8) > th(x, y)) put(g, x, y, ACCENT);
     }
 
+  // windows switch on one by one as the city comes into view
+  const dusk = sat((g.cam - 1.1) / 0.9);
   const layers = [
     { d: 0.5, bw: gw * 0.07, hmin: 0.2, hr: 0.3, on: MID, off: BG, tone: 0.9, lit: 0.78, seed: 3 },
     { d: 0.85, bw: gw * 0.1, hmin: 0.12, hr: 0.26, on: DEEP, off: DEEP, tone: 1, lit: 0.86, seed: 11 },
@@ -237,7 +276,7 @@ function city(g: Grid) {
             const m = ly % 7;
             if (m < 2 || m > 4) continue;
             const hh = hash(i * 31 + wx * 7 + Math.floor(ly / 7) * 3 + li);
-            if (hh > L.lit && Math.sin(t * 0.4 + hh * 60) > -0.55) put(g, x, y, ACCENT);
+            if (hh > 1 - dusk * (1 - L.lit) && Math.sin(t * 0.4 + hh * 60) > -0.55) put(g, x, y, ACCENT);
           }
         }
       }

@@ -34,6 +34,25 @@ export const EN_UI = {
   repliesFrom: "Replies directly from Emilio, Sebas, or Tamara.",
   backTop: "Back to top",
   portraitOf: "Pixel portrait of",
+  demo: {
+    eyebrow: "Try it",
+    title: "A vault that needs 2 of 3 keys",
+    intro: "A simulation of the approval rule. Nobody can move the money alone.",
+    request: "Request: pay 120 USDC for the venue deposit",
+    signers: ["Ana", "Luis", "Mia"],
+    approve: "Approve",
+    approved: "Approved",
+    release: "Release payment",
+    status0: "0 of 2 approvals. Waiting for signers.",
+    status1: "1 of 2 approvals. One key is not enough.",
+    status2: "2 of 2 approvals reached. Ready to release.",
+    denied: "Denied. The contract needs 2 of 3 approvals, and no single key can pay.",
+    paid: "Paid 120 USDC from the contract. Receipt attached.",
+    reset: "Start over",
+    sim: "Simulation only. No real funds or transactions.",
+    locked: "Vault locked",
+    open: "Vault open",
+  },
 };
 export type UI = typeof EN_UI;
 
