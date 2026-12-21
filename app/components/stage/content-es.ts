@@ -133,7 +133,7 @@ export const ES_PROJECTS: Record<string, ProjectEs> = {
 export const ES_TEAM: Record<string, Partial<TeamMember>> = {
   emilio: {
     role: "Cofundador",
-    brief: "Lidera Growth en OfferHub. Estudiante de Gestión de TI que lanza productos en Stellar y organiza comunidades de builders en Costa Rica.",
+    brief: "Diseñador de producto e interfaces que crea productos web y onchain de punta a punta, desde la definición del producto hasta los sistemas de marca. Lidera Growth en OfferHub y Comunicaciones en ZEEK.",
     quip: "Hola, hello!",
   },
   tamara: {
