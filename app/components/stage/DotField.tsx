@@ -62,9 +62,6 @@ export default function DotField({
     const pal32 = new Uint32Array(5);
     const ptr = { x: -999, y: -999, tx: -999, ty: -999, act: 0, last: -1e9 };
     const par = { x: 0, tx: 0 };
-    /** Pointer trail: recent positions that draw a pixel path and dither away. */
-    const trail: { x: number; y: number; t: number }[] = [];
-    const TRAIL_LIFE = 1.1;
     const sg = { prev: 0, v: 0, last: performance.now() };
     let raf = 0;
     const t0 = performance.now();
@@ -163,31 +160,6 @@ export default function DotField({
           }
       }
 
-      // pixel trail: a path that follows the pointer and dithers away
-      if (!reduce && trail.length) {
-        const now = performance.now() / 1000;
-        while (trail.length && now - trail[0].t > TRAIL_LIFE) trail.shift();
-        for (let k = 0; k < trail.length; k++) {
-          const a = trail[k];
-          const b = trail[k + 1] ?? a;
-          const age = 1 - (now - a.t) / TRAIL_LIFE;
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const n = Math.max(1, Math.ceil(Math.hypot(dx, dy)));
-          for (let s = 0; s < n; s++) {
-            const x = Math.round(a.x + (dx * s) / n);
-            const y = Math.round(a.y + (dy * s) / n);
-            for (let oy = 0; oy < 2; oy++)
-              for (let ox = 0; ox < 2; ox++) {
-                const xx = x + ox;
-                const yy = y + oy;
-                if (xx < 0 || xx >= gw || yy < 0 || yy >= sh) continue;
-                if (age > th(xx, yy)) M[yy * gw + xx] = age > 0.55 ? 1 : 2;
-              }
-          }
-        }
-      }
-
       ribbon(gM, cam);
 
       // negative space behind text
@@ -237,11 +209,6 @@ export default function DotField({
       }
       ptr.tx = x;
       ptr.ty = y;
-      const gx = x / CELL;
-      const gy = y / CELL;
-      const lastPt = trail[trail.length - 1];
-      if (!lastPt || Math.hypot(gx - lastPt.x, gy - lastPt.y) > 2.5) trail.push({ x: gx, y: gy, t: performance.now() / 1000 });
-      if (trail.length > 48) trail.shift();
       par.tx = (x / W - 0.5) * 2;
       ptr.last = performance.now();
     };
