@@ -32,7 +32,6 @@ export const EN_UI = {
   copyEmail: "Copy email",
   copied: "Copied",
   repliesFrom: "Replies directly from Emilio, Sebas, or Tamara.",
-  places: "Costa Rica · Coast · Mountain · City",
   backTop: "Back to top",
   portraitOf: "Pixel portrait of",
 };

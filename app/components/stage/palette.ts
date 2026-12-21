@@ -22,9 +22,9 @@ function pal(bg: string, bone: string, accent: string): RGB[] {
 
 /** One colour world per stop: ground, bone ink, accent ink, plus derived deep and mid shades. */
 export const PALETTES: RGB[][] = [
-  pal("#143A5C", "#F4F1EA", "#E4D2B4"), // coast: cobalt, bone, sand
+  pal("#C4561F", "#F4F1EA", "#F2D3A0"), // coast: orange, bone, sand
   pal("#183D30", "#F4F1EA", "#9FC0AA"), // highlands: forest, bone, sage
-  pal("#9A422C", "#F4F1EA", "#E8B96F"), // city: clay, bone, amber
+  pal("#143A5C", "#F4F1EA", "#E4D2B4"), // city: cobalt, bone, sand
 ];
 
 const smooth = (x: number) => x * x * (3 - 2 * x);

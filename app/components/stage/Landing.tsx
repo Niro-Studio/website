@@ -152,7 +152,6 @@ function Footer() {
       <div className="border-t border-[#EAE6DF]/10 pt-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-2.5 text-[14px] text-bone/70">
-            <p className="m-0 text-bone/85">{ui.places}</p>
             <p className="m-0">
               <CostaRicaTime />
             </p>

@@ -27,7 +27,6 @@ export const ES_UI: UI = {
   copyEmail: "Copiar correo",
   copied: "Copiado",
   repliesFrom: "Te responde directo Emilio, Sebas o Tamara.",
-  places: "Costa Rica · Costa · Montaña · Ciudad",
   backTop: "Volver arriba",
   portraitOf: "Retrato pixelado de",
 };
