@@ -17,10 +17,10 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nirostudio.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nirostudio.vercel.app";
 const TITLE = "Niro Studio";
 const DESCRIPTION =
-  "An independent product studio in Costa Rica building web software, onchain products, and advisory for founding teams.";
+  "Independent product studio in Costa Rica. Web software, onchain products, and advisory.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,10 +44,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Niro Studio: an aerial view of a trail winding through a dark green forested ridge.",
+        alt: "Niro Studio",
       },
     ],
   },
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og.jpg"],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Niro Studio" }],
   },
 };
 

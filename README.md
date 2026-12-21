@@ -16,7 +16,7 @@ Drop square photos in `public/team/` named `emilio-alfaro.jpg`, `sebastian-cecil
 
 ## Environment
 
-- `NEXT_PUBLIC_SITE_URL` (optional): canonical URL for metadata. Defaults to `https://nirostudio.dev`.
+- `NEXT_PUBLIC_SITE_URL` (optional): canonical URL for metadata. Defaults to `https://nirostudio.vercel.app`.
 
 ## Develop
 
